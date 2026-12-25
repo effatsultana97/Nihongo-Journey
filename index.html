@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>নিহোংগো টেস্ট ১–৩</title>
+<meta name="claude:search" content="A Japanese quiz app with Bengali explanations for beginner lessons 1 to 3. Practise vocabulary, grammar, reading and listening, review mistakes on a spaced schedule, and take a lesson test. Flashcard-style study app with bold bordered cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFD43B">
+<!--PWA--><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><!--/PWA-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+:root{--ink:#111;--bg:#FFFDF7;--q:30px;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Hind Siliguri',sans-serif}
+#app{max-width:560px;margin:auto;padding:12px 14px 40px}
+.ja{font-family:'Noto Sans JP',sans-serif;line-height:1.6}
+.card,button,textarea{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+.card{padding:12px;margin:0 0 14px}
+button{font:600 17px/1.4 'Hind Siliguri','Noto Sans JP',sans-serif;padding:8px 14px;min-height:44px;cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
+.main{background:#FFD43B;width:100%;min-height:54px;margin:0 0 12px;font-size:19px}
+.alt{background:#FF922B}
+.row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 12px;align-items:center}
+.chip{min-height:38px;padding:4px 12px;font-size:15px}
+.chip[aria-pressed=false]{background:#fff!important;box-shadow:none;border-style:dashed}
+.chip[aria-pressed=true]{background:#FFE066}
+h1{font-size:23px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 8px}
+small,.note{font-size:15px}
+.bar{height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;flex:1;min-width:80px}
+.bar i{display:block;height:100%;background:#69DB7C}
+.q{height:36vh;min-height:220px;overflow:auto;display:flex;flex-direction:column;text-align:center;gap:6px}
+.q>div:first-child{margin-top:auto}.q>div:last-child{margin-bottom:auto}
+.big{font-size:var(--q)}
+.mid{font-size:calc(var(--q) - 8px)}
+rt{font-size:.5em}
+.opt{display:flex;width:100%;min-height:54px;margin:0 0 11px;align-items:center;gap:10px;text-align:left;font-size:18px}
+.opt .n{font-size:13px;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px}
+.ok{background:#69DB7C!important}.bad{background:#FF8787!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid button{min-height:58px}.sel{background:#FFD43B}
+.tiles{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 14px;min-height:48px}
+.tiles button{font-size:20px}
+.slot{border-bottom:3px solid var(--ink);padding:0 0 8px}
+table{width:100%;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid #111;vertical-align:middle}
+textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
+[hidden]{display:none!important}
+.keys{display:none}@media(hover:hover) and (min-width:700px){.keys{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ডেস্কটপ: এক পর্দায় সব, পেজ স্ক্রল নেই */
+.x{display:none}
+@media(min-width:900px) and (min-height:500px){
+ html,body{height:100%;overflow:hidden}
+ body{font-size:clamp(15px,2.2vh,20px)}
+ #app{max-width:1500px;height:100vh;height:100dvh;padding:2.2vh 2.5vw;display:grid;gap:1.6vh 2vw;min-height:0}
+ #app .card,#app .row,#app .main,#app h1,#app .opt,#app .tiles,#app p{margin:0}
+ button{font-size:1em;min-height:clamp(36px,5.4vh,52px)}
+ .chip{font-size:.9em;min-height:clamp(32px,4.8vh,44px)}
+ /* হোম */
+ #app.home{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-auto-rows:min-content;align-content:center}
+ .home>*{grid-column:1}
+ .home>.opts{grid-column:2;grid-row:1/span 7;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:3vh 2vw}
+ .home .lessons .row{margin-top:1.2vh!important}
+ .home>p{grid-column:1/-1;text-align:center}
+ .home>p:empty,.home>.row:empty{display:none}
+ #io:empty{display:none}
+ #io{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:5}
+ #io>.card{width:min(600px,90vw)}
+ #io textarea{height:30vh}
+ .x{display:inline-block}
+ /* কুইজ */
+ #app.quiz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+ .quiz>.top,.quiz>.head{grid-column:1/-1}
+ .quiz>.q{grid-column:1;grid-row:3;height:auto;min-height:0;padding:3vh 2vw}
+ .quiz>.tools{grid-column:1;grid-row:4}
+ .quiz>.side{grid-column:2;grid-row:3/span 2;display:flex;flex-direction:column;gap:1.5vh;min-height:0;overflow:auto;padding:0 5px 5px 0}
+ #ans{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
+ #ans .opt{min-height:clamp(46px,9vh,84px);font-size:1.15em;padding-inline:20px}
+ #ans .grid button{min-height:clamp(52px,11vh,96px)}
+ #after{display:flex;flex-direction:column;gap:1.2vh}
+ #app #after .main{min-height:clamp(40px,6.5vh,54px)}
+ .big{font-size:calc(var(--q)*1.45)}
+ .mid{font-size:var(--q)}
+ /* শব্দ তালিকা */
+ #app.words{grid-template-columns:auto 1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center}
+ .words>.card{grid-column:1/-1;height:100%;min-height:0;overflow:auto;padding:8px 12px}
+ .words table,.words tbody{display:block;height:100%}
+ .words tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);column-gap:18px}
+ .words tr{display:flex;align-items:center;gap:6px;border-bottom:1px solid #111;min-height:0;font-size:clamp(12px,1.85vh,16px);line-height:1.25}
+ .words td{border:0;padding:0}.words td:first-child{width:52%;overflow-wrap:anywhere}.words td:nth-child(2){flex:1;font-size:.9em;line-height:1.15}
+ .words td small{display:block;font-size:.72em;line-height:1}.words rt{line-height:1}.words td br{display:none}
+ #app.words .sp{min-height:0;padding:1px 6px;box-shadow:none}
+ /* ফলাফল */
+ #app.result{grid-template-rows:auto auto minmax(0,1fr) auto;text-align:center}
+ .result>.wrong{grid-row:3;overflow:auto;columns:3;text-align:left}
+ .result>.wrong h2{column-span:all}
+ .result>.main{grid-row:4;max-width:400px;justify-self:center}
+}
+@media(min-width:1500px) and (min-height:500px){.words tbody{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+window.DATA=null;/*DATA*/
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app');
+const KEY='nihongo-v1', ART=!!window.ART;
+const bnN=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const SKILLS={vocab:['ভোক্যাব','#74C0FC'],reading:['রিডিং','#63E6BE'],kanji:['কানজি','#FFE066'],grammar:['গ্রামার','#D0BFFF'],listening:['লিসেনিং','#FFC078']};
+const SECTIONS={vocab:'শব্দ',bunkei:'文型',reibun:'例文',kaiwa:'会話',renshuuA:'練習A',renshuuB:'練習B',renshuuC:'練習C',mondai:'問題'};
+
+let S={prog:{},pts:{},tests:{},set:{lessons:[1],skill:'all',sections:Object.keys(SECTIONS),source:'mix',audio:true,auto:true,font:30,romaji:false}};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,set:{...S.set,...o.set}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* text helpers */
+const RB=/([一-龯々]+)\[([^\]]*)\]/g;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ruby=(s,f)=>f?esc(s).replace(RB,'<ruby>$1<rt>$2</rt></ruby>'):esc(s).replace(RB,'$1');
+const kana=s=>s.replace(RB,'$2'), plain=s=>s.replace(RB,'$1');
+const K='あa いi うu えe おo かka きki くku けke こko がga ぎgi ぐgu げge ごgo さsa しshi すsu せse そso ざza じji ずzu ぜze ぞzo たta ちchi つtsu てte とto だda ぢji づzu でde どdo なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn'.split(' ').reduce((m,x)=>(m[x[0]]=x.slice(1),m),{});
+function romaji(s){
+  return kana(s).split(/([\s、。？！…]+)/).map(w=>{
+    const part=w==='は'||(w.length>1&&w.endsWith('は'));
+    const h=w.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+    let r='',dbl=false;
+    for(let i=0;i<h.length;i++){
+      const c=h[i],n=h[i+1];
+      if(c==='っ'){dbl=true;continue}
+      if(c==='ー'){r+=r.slice(-1);continue}
+      let x=K[c]??({'。':'.','、':',','？':'?','！':'!','～':'~'}[c]??c);
+      if(n&&'ゃゅょ'.includes(n)&&K[c]){const v={'ゃ':'a','ゅ':'u','ょ':'o'}[n];x=/^(sh|ch|j)/.test(x)?x.slice(0,-1)+v:x.slice(0,-1)+'y'+v;i++}
+      else if(n&&'ぁぃぅぇぉ'.includes(n)&&K[c]){x=x.slice(0,-1)+{'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o'}[n];i++}
+      if(dbl){x=x[0]+x;dbl=false}
+      r+=x;
+    }
+    return part?r.replace(/ha$/,'wa'):r;
+  }).join('');
+}
+
+/* audio */
+let voices=[];
+const loadV=()=>{voices=('speechSynthesis'in window)?speechSynthesis.getVoices():[]};
+loadV();if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=loadV;
+function say(t,rate=1){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t.replace(/[～＿…]/g,' '));
+  u.lang='ja-JP';u.rate=rate;const v=voices.find(v=>/^ja/i.test(v.lang));if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+
+/* cards */
+let ITEMS=[],BY={},CARDS=[],CK={};
+function makeCards(){
+  ITEMS.forEach(it=>{
+    BY[it.id]=it;
+    const add=(mode,key,skill,easy)=>CARDS.push({key,id:it.id,mode,skill,easy,lesson:it.lesson,section:it.section});
+    if(it.mode==='vocab'){
+      const k=kana(it.jp), solid=!/[～？\s…]/.test(it.jp);
+      add('j2b',it.id+'_jp2bn','vocab',true);
+      add('b2j',it.id+'_bn2jp','vocab',true);
+      if(solid){add('listen',it.id+'_listen','listening',false);if(k.length>=2&&k.length<=8)add('build',it.id+'_build','vocab',false)}
+      if(!it.jp.startsWith('～')&&/\[/.test(it.jp))add('read',it.id+'_read','kanji',false);
+    }else{
+      const skill=it.skill[0], m=it.mode;
+      add(m,it.id,skill,m==='particle_cloze'||m==='reply_match');
+      if(m==='reply_match')add('listen_reply',it.id+'_listen','listening',false);
+    }
+  });
+  CARDS.forEach(c=>CK[c.key]=c);
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function pool(){
+  const s=S.set;
+  return CARDS.filter(c=>s.lessons.includes(c.lesson)&&(s.skill==='all'||c.skill===s.skill)&&s.sections.includes(c.section)&&(s.audio||c.skill!=='listening')&&(s.source==='mix'||S.prog[c.key]?.basket));
+}
+function buildSession(){
+  const all=shuffle(pool()), used=new Set(), picked=[];
+  const take=(list,n)=>{for(const c of list){if(n<=0)break;if(used.has(c.id))continue;used.add(c.id);picked.push(c);n--}};
+  const p=c=>S.prog[c.key];
+  take(all.filter(c=>p(c)?.basket&&p(c).due<=day()),6);
+  // নতুন ও দুর্বল আগে, তবে সব ধরনের প্রশ্ন ঘুরিয়ে
+  const rest=all.filter(c=>!used.has(c.id)).sort((a,b)=>(p(a)?Math.min(p(a).streak,2)+1:0)-(p(b)?Math.min(p(b).streak,2)+1:0));
+  const groups={};rest.forEach(c=>(groups[c.mode]??=[]).push(c));
+  const mixed=[],g=shuffle(Object.values(groups));
+  for(let i=0;g.some(x=>x[i]);i++)g.forEach(x=>x[i]&&mixed.push(x[i]));
+  const s=S.set;
+  let pair=null;
+  if(s.source==='mix'&&(s.skill==='all'||s.skill==='vocab')&&s.sections.includes('vocab')){
+    const words=shuffle(ITEMS.filter(i=>i.mode==='vocab'&&s.lessons.includes(i.lesson)&&!used.has(i.id))).slice(0,4);
+    if(words.length===4){words.forEach(w=>used.add(w.id));pair={mode:'pair',words,easy:true,skill:'vocab'}}
+  }
+  take(mixed,(pair?11:12)-picked.length);
+  if(pair)picked.push(pair);
+  const easy=shuffle(picked.filter(c=>c.easy)), hard=shuffle(picked.filter(c=>!c.easy));
+  const head=easy.splice(0,2), tail=easy.splice(0,2);
+  return [...head,...shuffle([...easy,...hard]),...tail];
+}
+
+/* scoring */
+function record(key,ok,retry){
+  const p=S.prog[key]??={seen:0,streak:0,stage:0,basket:false,star:false};
+  const t=day();p.seen++;p.last=Date.now();
+  if(!ok){p.streak=0;p.basket=true;p.stage=0;p.due=day(1);p.miss=t}
+  else if(!retry&&p.miss!==t){
+    if(p.sday!==t){p.streak++;p.sday=t}
+    if(p.basket&&p.due<=t){p.stage++;if(p.stage>=3){p.basket=false;p.star=false;p.stage=0}else p.due=day([1,3,7][p.stage])}
+  }
+}
+function toggleStar(key){
+  const p=S.prog[key]??={seen:0,streak:0,stage:0,basket:false,star:false};
+  p.star=!p.star;p.last=Date.now();
+  if(p.star){if(!p.basket){p.basket=true;p.stage=0;p.due=day(1)}}
+  else if(p.miss===undefined)p.basket=false;
+  save();return p.star;
+}
+const mastery=l=>{const c=CARDS.filter(c=>c.lesson===l);return Math.round(100*c.reduce((a,c)=>a+Math.min(S.prog[c.key]?.streak||0,2)/2,0)/c.length)};
+const total=()=>Object.values(S.pts).reduce((a,b)=>a+b,0);
+
+/* navigation */
+let view='home',Q=null,timer=null;
+function go(v,fn){clearTimeout(timer);if(view==='home'&&v!=='home')history.pushState({v},'');view=v;fn();scrollTo(0,0)}
+const goHome=()=>{clearTimeout(timer);view='home';Q=null;if('speechSynthesis'in window)speechSynthesis.cancel();home();scrollTo(0,0)};
+const back=()=>history.state?.v?history.back():goHome();
+addEventListener('popstate',goHome);
+function on(sel,fn){app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b.dataset.v,b))}
+
+/* home */
+let msg='';
+function home(){
+  app.className='home';
+  const s=S.set, basket=CARDS.filter(c=>s.lessons.includes(c.lesson)&&S.prog[c.key]?.basket), due=basket.filter(c=>S.prog[c.key].due<=day()).length, n=pool().length;
+  const chip=(k,v,label,on,color)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${on&&color?`style="background:${color}"`:''}>${label}</button>`;
+  app.innerHTML=`<h1>নিহোংগো টেস্ট</h1>
+  <div class="card"><b>আজ ${bnN(S.pts[day()]||0)}</b> পয়েন্ট · মোট ${bnN(total())}</div>
+  <div class="card lessons"><h2>লেসন</h2>${[1,2,3].map(l=>`<div class="row">${chip('lesson',l,'L'+l,s.lessons.includes(l))}<div class="bar"><i style="width:${mastery(l)}%"></i></div><small>দখল ${bnN(mastery(l))}%</small></div>`).join('')}</div>
+  <div class="card opts"><h2>স্কিল</h2><div class="row">${chip('skill','all','সব মিক্সড',s.skill==='all')}${Object.entries(SKILLS).map(([k,[t,c]])=>chip('skill',k,t,s.skill===k,c)).join('')}</div>
+  <h2>অংশ</h2><div class="row">${Object.entries(SECTIONS).map(([k,t])=>chip('section',k,t,s.sections.includes(k))).join('')}</div>
+  <h2>উৎস</h2><div class="row">${chip('source','mix','নতুন ও মিশ্র',s.source==='mix')}${chip('source','basket',`ভুল ঝুড়ি ${bnN(basket.length)} (আজকের ${bnN(due)})`,s.source==='basket')}</div>
+  <div class="row">${chip('audio',1,s.audio?'🔊 অডিও চালু':'🔇 অডিও বন্ধ',s.audio)}${chip('auto',1,'নিজে থেকে পরেরটা',s.auto)}${chip('romaji',1,'রোমাজি চিপ',s.romaji)}</div></div>
+  <button class="main" id="start" ${n?'':'disabled'}>${n?'শুরু করো':'এই বাছাইয়ে কোনো প্রশ্ন নেই'}</button>
+  <button class="main alt" id="test">ফাইনাল টেস্ট (একটি লেসন, ৯০%-এ পাস)</button>
+  <div class="row">${[1,2,3].map(l=>S.tests[l]!=null?`<small class="card" style="margin:0">L${l} সেরা ${bnN(S.tests[l])}% ${S.tests[l]>=90?'✓ পাস':''}</small>`:'').join('')}</div>
+  <div class="row"><button id="words">📖 শব্দ তালিকা</button><button id="exp">⬆ এক্সপোর্ট</button><button id="imp">⬇ ইমপোর্ট</button></div>
+  <div id="io"></div><p class="note">${msg}</p>
+  <p class="keys note">কিবোর্ড: 1–4 উত্তর · Space/Enter পরের প্রশ্ন · R হিন্ট · A অডিও আবার</p>`;
+  msg='';
+  on('.chip',(v,b)=>{const k=b.dataset.k;
+    const flip=(a,x)=>a.includes(x)?(a.length>1?a.filter(y=>y!==x):a):[...a,x];
+    if(k==='lesson')s.lessons=flip(s.lessons,+v);else if(k==='section')s.sections=flip(s.sections,v);
+    else if(k==='skill'||k==='source')s[k]=v;else s[k]=!s[k];
+    const y=scrollY;save();home();scrollTo(0,y)});
+  $('#start').onclick=()=>start(buildSession(),false);
+  $('#test').onclick=()=>{
+    if(s.lessons.length!==1){msg='';$('#io').innerHTML='<div class="card"><p>ফাইনাল টেস্টের জন্য শুধু একটি লেসন বেছে নিন।</p><button class="x">বন্ধ করুন</button></div>';on('.x',()=>$('#io').innerHTML='');return}
+    const l=s.lessons[0],used=new Set();
+    // ৩০ প্রশ্ন: ১২ শব্দ, ১২ গ্রামার, ৬ রিডিং ও লিসেনিং
+    const all=shuffle(CARDS.filter(c=>c.lesson===l&&(s.audio||c.skill!=='listening')));
+    const part=(skills,n)=>all.filter(c=>skills.includes(c.skill)&&!used.has(c.id)).filter(c=>n>0&&!used.has(c.id)&&used.add(c.id)&&n--);
+    const list=shuffle([...part(['grammar'],12),...part(['reading','listening'],6),...part(['vocab','kanji'],12)]);
+    start(list,l)};
+  $('#words').onclick=()=>go('words',()=>words(s.lessons[0]));
+  $('#exp').onclick=exportData;
+  $('#imp').onclick=importUI;
+}
+function exportData(){
+  const t=JSON.stringify(S);
+  $('#io').innerHTML=`<div class="card"><textarea readonly>${esc(t)}</textarea><div class="row"><button id="cp">কপি করুন</button>${ART?'':'<button id="dl">.json ফাইল নামান</button>'}<button class="x">বন্ধ করুন</button></div></div>`;
+  on('.x',()=>$('#io').innerHTML='');
+  $('#cp').onclick=e=>{const a=$('#io textarea');a.select();(navigator.clipboard?.writeText(t)??Promise.reject()).then(()=>e.target.textContent='কপি হয়েছে ✓').catch(()=>e.target.textContent='লেখাটি চেপে ধরে কপি করুন')};
+  if(!ART)$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='nihongo-progress-'+day()+'.json';a.click()};
+}
+function importUI(){
+  $('#io').innerHTML=`<div class="card"><button id="pick">.json ফাইল বাছুন</button><p>অথবা কপি করা লেখা পেস্ট করুন:</p><textarea></textarea><button id="do">মার্জ করুন</button> <button class="x">বন্ধ করুন</button></div>`;
+  on('.x',()=>$('#io').innerHTML='');
+  $('#pick').onclick=()=>$('#file').click();
+  $('#do').onclick=()=>merge($('#io textarea').value);
+}
+function merge(text){
+  try{
+    const o=JSON.parse(text);if(!o||typeof o.prog!=='object')throw 0;
+    for(const[k,v]of Object.entries(o.prog))if(CK[k]&&(!S.prog[k]||(v.last||0)>(S.prog[k].last||0)))S.prog[k]=v;
+    for(const k of['pts','tests'])for(const[d,v]of Object.entries(o[k]||{}))if(Number.isFinite(v))S[k][d]=Math.max(S[k][d]||0,v);
+    save();msg='✓ ডেটা মার্জ হয়েছে।';
+  }catch(e){msg='✗ লেখাটি সঠিক ব্যাকআপ নয়।'}
+  home();
+}
+$('#file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge);e.target.value=''};
+
+/* word list */
+function words(l){
+  app.className='words';
+  app.innerHTML=`<div class="row"><button id="hm">← হোম</button></div><h1>লেসন ${bnN(l)} এর শব্দ</h1>
+  <div class="row"><button id="prev" ${l>1?'':'disabled'}>◀ আগের লেসন</button><button id="next" ${l<3?'':'disabled'}>পরের লেসন ▶</button></div>
+  <div class="card"><table>${ITEMS.filter(i=>i.lesson===l&&i.mode==='vocab').map(i=>`<tr><td class="ja">${ruby(i.jp,true)}<br><small>${romaji(i.jp)}</small></td><td>${esc(i.bn)}</td><td><button class="chip sp" data-v="${i.id}" aria-label="শুনুন">🔊</button></td></tr>`).join('')}</table></div>`;
+  $('#hm').onclick=back;
+  $('#prev').onclick=()=>{words(l-1);scrollTo(0,0)};$('#next').onclick=()=>{words(l+1);scrollTo(0,0)};
+  on('.sp',v=>say(kana(BY[v].jp)));
+}
+
+/* quiz */
+function start(list,test){
+  if(!list.length)return;
+  Q={list,i:0,test,run:0,score:0,right:0,n:list.length,wrong:[],inBasket:new Set(Object.keys(S.prog).filter(k=>S.prog[k].basket))};
+  go('quiz',show);
+}
+function others(it,f,n=3){
+  const v=ITEMS.filter(x=>x.mode==='vocab'&&x.id!==it.id&&f(x)!==f(it));
+  const out=[];
+  for(const x of [...shuffle(v.filter(x=>x.pos===it.pos&&x.lesson===it.lesson)),...shuffle(v.filter(x=>x.pos===it.pos)),...shuffle(v)]){
+    if(out.length>=n)break;if(!out.includes(f(x)))out.push(f(x));
+  }
+  return out;
+}
+const HINTS={j2b:['furi','romaji'],b2j:[],listen:[],listen_reply:[],build:[],read:['bn'],particle_cloze:['furi','romaji','bn'],form_transform:['furi','romaji','bn'],word_order:['furi','romaji'],error_spot:['furi','romaji','bn'],reply_match:['furi','romaji','bn'],mini_read:['furi','romaji'],pair:[]};
+const TITLE={j2b:'অর্থ কী?',b2j:'জাপানিজে কোনটি?',listen:'শুনে অর্থ বাছুন',listen_reply:'শুনে সঠিক জবাব বাছুন',build:'কানা সাজিয়ে শব্দটি লিখুন',read:'কানজিটি কীভাবে পড়ে?',particle_cloze:'ফাঁকে কোন পার্টিকেল?',form_transform:'রূপান্তর করুন',word_order:'টুকরো সাজিয়ে বাক্য বানান',error_spot:'ভুল খণ্ডটি ধরুন',reply_match:'সঠিক জবাব কোনটি?',mini_read:'পড়ে উত্তর দিন',pair:'জোড়া মেলান'};
+
+function show(){
+  app.className='quiz';
+  clearTimeout(timer);
+  const c=Q.list[Q.i], it=c.id?BY[c.id]:null, m=c.mode;
+  const C=Q.c={c,it,m,done:false,hints:new Set(),used:false,speech:null,note:'',opts:null};
+  let q='',opts=null,ans=null,fmt=x=>esc(x);
+  const J=(s,cls='big')=>`<div class="ja ${cls}" data-jp="${esc(s)}">${ruby(s,false)}</div>`;
+  const T=s=>`<div>${esc(s)}</div>`;
+  if(m==='j2b'){q=J(it.jp);ans=it.bn;opts=[ans,...others(it,x=>x.bn)];C.speech=kana(it.jp)}
+  if(m==='b2j'){q=`<div class="big">${esc(it.bn)}</div>`;ans=it.jp;opts=[ans,...others(it,x=>x.jp)];fmt=x=>ruby(x,false)===esc(kana(x))?esc(x):`<ruby>${esc(plain(x))}<rt>${esc(kana(x))}</rt></ruby>`;C.after=kana(it.jp)}
+  if(m==='listen'){q=audioUI();ans=it.bn;opts=[ans,...others(it,x=>x.bn)];C.speech=kana(it.jp);C.reveal=J(it.jp)}
+  if(m==='read'){q=J(it.jp);ans=kana(it.jp);const pl=shuffle(ITEMS.filter(x=>x.mode==='vocab'&&/\[/.test(x.jp)&&!x.jp.startsWith('～')&&kana(x.jp)!==ans)).slice(0,3).map(x=>kana(x.jp));opts=[ans,...pl];C.after=ans;C.bn=it.bn}
+  if(m==='listen_reply'){q=audioUI();ans=it.answer;opts=it.options;C.speech=plain(it.jp);C.reveal=J(it.jp,'mid');fmt=x=>ruby(x,false)}
+  if(it&&it.mode!=='vocab'&&m!=='listen_reply'){
+    C.bn=it.bn;C.note=it.note;ans=it.answer;opts=it.options;fmt=x=>ruby(x,false);
+    if(m==='particle_cloze'||m==='reply_match'){q=J(it.jp,'mid');C.speech=m==='reply_match'?plain(it.jp):null}
+    if(m==='form_transform'){q=J(it.jp,'mid')+`<div><b>${esc(it.q)}</b></div>`}
+    if(m==='mini_read'){q=J(it.jp,'mid')+`<div><b>${esc(it.q)}</b></div>`;fmt=x=>esc(x)}
+    if(m==='error_spot'){q=T('কোন খণ্ডে ভুল আছে?')}
+    if(m==='word_order'){q=`<div class="big" style="font-size:22px">${esc(it.bn)}</div>`;opts=null}
+  }
+  if(m==='build'){q=`<div class="big">${esc(it.bn)}</div>`;C.after=kana(it.jp)}
+  if(m==='pair'){q=T('বাঁয়ের শব্দের সাথে ডানের অর্থ মেলান')}
+  const st=c.key&&S.prog[c.key]?.star;
+  const hints=Q.test?[]:HINTS[m].filter(h=>(h!=='romaji'||S.set.romaji)&&(h!=='bn'||C.bn)&&(h!=='furi'||(it&&/\[/.test(it.jp+(it.options||[]).join('')))));
+  app.innerHTML=`<div class="row top"><button id="hm" aria-label="হোমে ফিরুন">←</button><div class="bar"><i style="width:${100*Q.i/Q.list.length}%"></i></div><small>${bnN(Q.i+1)}/${bnN(Q.list.length)}</small>
+   <button id="mute" aria-label="অডিও">${S.set.audio?'🔊':'🔇'}</button>${c.key?`<button id="star" aria-label="বুকমার্ক">${st?'★':'☆'}</button>`:''}</div>
+  <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:${SKILLS[c.skill][1]}">${SKILLS[c.skill][0]}${c.retry?' · আবার':''}${Q.test?' · টেস্ট':''}</small><b>${TITLE[m]}</b></div>
+  <div class="card q" id="q">${q}<div id="hintbox"></div></div>
+  <div class="row tools">${hints.map(h=>`<button class="chip hint" data-v="${h}">${{furi:'ফুরিগানা',romaji:'রোমাজি',bn:'বাংলা'}[h]}</button>`).join('')}<span class="row" style="margin:0 0 0 auto">${[['ছোট',26],['মাঝারি',30],['বড়',34]].map(([t,v])=>`<button class="chip fs" data-v="${v}">${t}</button>`).join('')}</span></div>
+  <div class="side"><div id="ans"></div><div id="after"></div></div>`;
+  document.documentElement.style.setProperty('--q',S.set.font+'px');
+  $('#hm').onclick=back;
+  $('#mute').onclick=e=>{S.set.audio=!S.set.audio;save();e.currentTarget.textContent=S.set.audio?'🔊':'🔇';if(!S.set.audio){speechSynthesis?.cancel();if(!C.done&&m.startsWith('listen')){Q.list=Q.list.filter((x,j)=>j<Q.i||x.skill!=='listening');Q.i<Q.list.length?show():finish()}}};
+  if($('#star'))$('#star').onclick=e=>{const on=toggleStar(c.key);e.currentTarget.textContent=on?'★':'☆';if(on&&!Q.test&&!c.retry)requeue(c)};
+  on('.hint',v=>{if(C.hints.has(v))C.hints.delete(v);else{C.hints.add(v);if(!C.done)C.used=true}paintHints()});
+  on('.fs',v=>{S.set.font=+v;save();document.documentElement.style.setProperty('--q',v+'px')});
+  on('.play',v=>say(C.speech,+v));
+  const box=$('#ans');
+  if(opts){
+    C.opts=m==='error_spot'?opts:shuffle(opts);C.ans=ans;
+    box.innerHTML=C.opts.map((o,i)=>`<button class="opt ja" data-v="${i}"><span class="n">${i+1}</span><span data-jp="${esc(o)}">${fmt(o)}</span></button>`).join('');
+    on('.opt',v=>choose(+v));
+  }else if(m==='pair')pairUI(C,box);
+  else tileUI(C,box,m==='build');
+  if(C.speech&&m.startsWith('listen')&&S.set.audio)say(C.speech);
+}
+function audioUI(){
+  const none=('speechSynthesis'in window)&&voices.length&&!voices.some(v=>/^ja/i.test(v.lang));
+  return `<div class="row" style="justify-content:center"><button class="play alt" data-v="1">▶ 1x</button><button class="play" data-v="0.75">▶ 0.75x</button></div>${none?'<div class="note">ফোনে জাপানি ভয়েস পাওয়া যায়নি। Settings → Text-to-speech থেকে Japanese ডাউনলোড করুন।</div>':''}`;
+}
+function paintHints(){
+  const C=Q.c,h=C.hints;
+  app.querySelectorAll('[data-jp]').forEach(e=>{
+    const s=e.dataset.jp; if(e.closest('.opt')&&C.m==='b2j'&&!C.done)return;
+    if(!(e.closest('.opt')&&C.m==='b2j'))e.innerHTML=ruby(s,h.has('furi'));
+  });
+  const src=C.it?C.it.jp:'';
+  $('#hintbox').innerHTML=(h.has('romaji')?`<div><small>${esc(romaji(src))}</small></div>`:'')+(h.has('bn')?`<div>${esc(C.bn)}</div>`:'');
+}
+function tileUI(C,box,isBuild){
+  let parts,target;
+  if(isBuild){
+    target=kana(C.it.jp);parts=target.match(/.[ゃゅょャュョァィゥェォ]?/g);
+    const extra=shuffle([...(/[ァ-ヶ]/.test(target)?'アイウカキクサシスタトナノマラリルン':'あいうえかきくさしすたとなのまらりるん')].filter(x=>!parts.includes(x))).slice(0,2);
+    parts=[...parts,...extra];
+  }else{target=C.it.parts.join('');parts=C.it.parts}
+  let tiles=shuffle(parts.map((t,i)=>({t,i})));
+  if(!isBuild&&tiles.map(x=>x.t).join('')===target)tiles.reverse();
+  const chosen=[];
+  C.ans=isBuild?target:C.it.parts.join(' ');
+  const paint=()=>{
+    box.innerHTML=`<div class="tiles slot">${chosen.map((x,j)=>`<button class="ja c" data-v="${j}"><span data-jp="${esc(x.t)}">${ruby(x.t,C.hints.has('furi'))}</span></button>`).join('')}</div>
+    <div class="tiles">${tiles.filter(x=>!chosen.includes(x)).map(x=>`<button class="ja t" data-v="${x.i}"><span data-jp="${esc(x.t)}">${ruby(x.t,C.hints.has('furi'))}</span></button>`).join('')}</div>
+    <button class="main" id="check" ${chosen.length?'':'disabled'}>যাচাই করুন</button>`;
+    on('.t',v=>{if(C.done)return;chosen.push(tiles.find(x=>x.i===+v));paint()});
+    on('.c',v=>{if(C.done)return;chosen.splice(+v,1);paint()});
+    $('#check').onclick=()=>{const ok=chosen.map(x=>x.t).join('')===target;box.querySelector('.slot').classList.add(ok?'ok':'bad');$('#check').hidden=true;settle(ok)};
+  };
+  paint();
+}
+function pairUI(C,box){
+  const w=C.c.words,L=shuffle(w),R=shuffle(w),missed=new Set();let sel=null,left=4;
+  box.innerHTML=`<div class="grid">${L.map((a,i)=>`<button class="ja l" data-v="${a.id}">${ruby(a.jp,false)===esc(kana(a.jp))?esc(a.jp):ruby(a.jp,true)}</button><button class="r" data-v="${R[i].id}">${esc(R[i].bn)}</button>`).join('')}</div>`;
+  on('.l',(v,b)=>{box.querySelectorAll('.l').forEach(x=>x.classList.remove('sel','bad'));b.classList.add('sel');sel=b;say0(kana(BY[v].jp))});
+  on('.r',(v,b)=>{
+    if(!sel)return;
+    box.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+    if(sel.dataset.v===v){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;if(!--left){C.missed=missed;settle(!missed.size)}}
+    else{missed.add(sel.dataset.v);b.classList.add('bad');sel.classList.add('bad')}
+  });
+}
+const say0=t=>{if(S.set.audio)say(t)};
+function choose(i){
+  const C=Q.c;if(C.done||i>=C.opts.length)return;
+  const ok=C.opts[i]===C.ans, btns=app.querySelectorAll('.opt');
+  btns[i].classList.add(ok?'ok':'bad');btns[i].insertAdjacentHTML('beforeend',`<b style="margin-left:auto">${ok?'✓':'✗'}</b>`);
+  if(!ok&&!Q.test){const j=C.opts.indexOf(C.ans);btns[j].classList.add('ok');btns[j].insertAdjacentHTML('beforeend','<b style="margin-left:auto">✓</b>')}
+  btns.forEach(b=>b.disabled=true);
+  settle(ok);
+}
+function requeue(c){
+  if((c.times||0)>=2)return;
+  if(Q.list.slice(Q.i+1).some(x=>x.key===c.key))return;
+  Q.list.splice(Math.min(Q.i+4,Q.list.length),0,{...c,retry:true,times:(c.times||0)+1});
+}
+function settle(ok){
+  const C=Q.c,c=C.c;C.done=true;
+  if(c.mode==='pair')c.words.forEach(w=>record(w.id+'_jp2bn',!C.missed.has(w.id),false));
+  else{record(c.key,ok,!!c.retry);if(!ok&&!Q.test)requeue(c);if(ok&&S.prog[c.key]?.star&&!c.retry&&!Q.test)requeue(c)}
+  let pts=0,combo=false;
+  if(ok){
+    Q.run++;
+    pts=c.key&&Q.inBasket.has(c.key)&&!c.retry?15:(c.mode==='b2j'||c.mode==='build')?12:10;
+    if(!C.used)pts+=5;
+    if(Q.run%5===0){pts+=10;combo=true}
+    if(!c.retry)Q.right++;
+  }else{Q.run=0;Q.wrong.push(c)}
+  Q.score+=pts;S.pts[day()]=(S.pts[day()]||0)+pts;save();
+  // উত্তরের পর সব খুলে যায়
+  C.hints=new Set(['furi']);if(S.set.romaji&&C.it)C.hints.add('romaji');if(C.bn&&c.mode!=='word_order')C.hints.add('bn');
+  if(C.reveal)$('#q').insertAdjacentHTML('afterbegin',C.reveal);
+  paintHints();
+  if(C.after&&S.set.audio)say(C.after);
+  if(['listen','b2j','build'].includes(c.mode))$('#hintbox').insertAdjacentHTML('beforeend',`<div class="ja mid">${ruby(C.it.jp,true)}</div><div>${esc(C.it.bn)}</div>`);
+  const line=ok?`✓ ঠিক! +${bnN(pts)}${combo?' (কম্বো!)':''}`:'✗ ভুল';
+  const right=!ok&&(c.mode==='word_order'||c.mode==='build')?`<div class="ja">সঠিক: ${ruby(C.ans,true)}</div>`:'';
+  const note=!ok&&!Q.test?(C.note||(C.it?`${esc(plain(C.it.jp))} (${esc(kana(C.it.jp))}) = ${esc(C.it.bn)}`:'লাল হওয়া জোড়াগুলো আবার দেখে নিন।')):'';
+  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${line}</b>${right}${note?`<div class="note">${note}</div>`:''}</div><button class="main" id="next">পরের প্রশ্ন →</button>`;
+  $('#next').onclick=next;
+  if(ok&&S.set.auto)timer=setTimeout(next,800);
+  else $('#next').scrollIntoView({block:'nearest'});
+}
+function next(){clearTimeout(timer);if(view!=='quiz')return;Q.i++;Q.i<Q.list.length?show():finish()}
+function finish(){
+  view='result';app.className='result';
+  const pct=Math.round(100*Q.right/Q.n);
+  if(Q.test){S.tests[Q.test]=Math.max(S.tests[Q.test]||0,pct);save()}
+  const label=c=>c.mode==='pair'?c.words.map(w=>plain(w.jp)).join('、'):`${plain(BY[c.id].jp)} — ${BY[c.id].bn}`;
+  app.innerHTML=`<h1>${Q.test?(pct>=90?'টেস্টে পাস 🎉':'এবার পাস হয়নি'):'সেশন শেষ'}</h1>
+  <div class="card"><div class="big">${bnN(pct)}%</div>প্রথমবারে ঠিক ${bnN(Q.right)}/${bnN(Q.n)} · +${bnN(Q.score)} পয়েন্ট</div>
+  ${Q.wrong.length?`<div class="card wrong"><h2>যেগুলো আবার দেখবেন</h2>${[...new Set(Q.wrong.map(label))].map(x=>`<div class="ja">• ${esc(x)}</div>`).join('')}</div>`:''}
+  <button class="main" id="hm">হোমে ফিরুন</button>`;
+  $('#hm').onclick=back;scrollTo(0,0);
+}
+addEventListener('keydown',e=>{
+  if(view!=='quiz'||!Q?.c||e.ctrlKey||e.metaKey)return;
+  if(/^[1-4]$/.test(e.key))choose?.(Q.c.opts?+e.key-1:99);
+  else if((e.key===' '||e.key==='Enter')&&Q.c.done){e.preventDefault();next()}
+  else if(e.key.toLowerCase()==='r'){const b=[...app.querySelectorAll('.hint')];b.forEach(x=>x.click())}
+  else if(e.key.toLowerCase()==='a'&&Q.c.speech&&(Q.c.m.startsWith('listen')||Q.c.done))say(Q.c.speech);
+});
+
+(async()=>{
+  try{
+    const data=window.DATA||await Promise.all([1,2,3].map(l=>fetch(`lesson-0${l}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})));
+    ITEMS=data.flatMap(d=>d.items);makeCards();home();
+    if(!ART&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+    if(!ART)navigator.storage?.persist?.();
+  }catch(e){app.innerHTML='<p class="card">লেসন ফাইল লোড হয়নি। ফাইলটি সরাসরি না খুলে হোস্ট করা লিংক থেকে খুলুন।</p>'}
+})();
+</script>
+</body>
+</html>
