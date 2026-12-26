@@ -2,8 +2,8 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<title>নিহোংগো টেস্ট ১–৩</title>
-<meta name="claude:search" content="A Japanese quiz app with Bengali explanations for beginner lessons 1 to 3. Practise vocabulary, grammar, reading and listening, review mistakes on a spaced schedule, and take a lesson test. Flashcard-style study app with bold bordered cards.">
+<title>নিহোংগো টেস্ট ১–২৫</title>
+<meta name="claude:search" content="A Japanese quiz app with Bengali explanations for beginner lessons 1 to 25, with kana tests and number, time and date drills. Practise vocabulary, grammar, reading and listening, review mistakes on a spaced schedule, and take a lesson test. Flashcard-style study app with bold bordered cards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFD43B">
 <!--PWA--><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><!--/PWA-->
@@ -45,6 +45,19 @@ rt{font-size:.5em}
 table{width:100%;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid #111;vertical-align:middle}
 textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
 [hidden]{display:none!important}
+.lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px}
+.lg .chip{padding-inline:5px;font-size:14px}.lg small{font-size:12px}.lg .bar{display:none}
+.lg .row{flex-wrap:nowrap;gap:6px}.lg .bar{min-width:0;height:10px}
+@media(max-width:600px){.lg .row{flex-direction:column;gap:2px}}
+.two>button{flex:1;min-height:52px;background:#63E6BE}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 12px}
+.deckcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px}
+.deckcard b{font-size:19px}.deckcard small{font-weight:400;line-height:1.35}
+.deck .top h1{flex:1;margin:0;font-size:20px}
+.cards.path,.cards.levels{grid-template-columns:1fr}
+.step{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px}
+.step>span:last-child{display:flex;flex-direction:column}.step small{font-weight:400;line-height:1.35}
+.step .no{font-size:19px;min-width:28px}.step.done{background:#D3F9D8}.step.now{background:#FFE066}
 .keys{display:none}@media(hover:hover) and (min-width:700px){.keys{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ডেস্কটপ: এক পর্দায় সব, পেজ স্ক্রল নেই */
@@ -59,8 +72,14 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
  /* হোম */
  #app.home{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-auto-rows:min-content;align-content:center}
  .home>*{grid-column:1}
- .home>.opts{grid-column:2;grid-row:1/span 7;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:3vh 2vw}
- .home .lessons .row{margin-top:1.2vh!important}
+ .home>.opts{grid-column:2;grid-row:1/span 8;display:flex;flex-direction:column;justify-content:center;gap:2vh;padding:3vh 2vw}
+ .home .lessons .row{margin-top:1vh!important}
+ .home>.two{display:flex;gap:1.5vw;flex-wrap:nowrap}
+ #app.deck{grid-template-rows:auto minmax(0,1fr) auto}
+ .deck>.cards{grid-auto-rows:minmax(0,1fr);align-content:stretch;height:100%;min-height:0;margin:0}
+ .deck>.cards.path{grid-template-columns:repeat(4,1fr)}
+ .deck>.cards.levels{grid-template-columns:repeat(2,1fr);max-height:62vh;align-self:center}
+ .deck .step{min-height:0;padding:2px 12px;line-height:1.25;overflow:hidden}.deck .step small{line-height:1.2}
  .home>p{grid-column:1/-1;text-align:center}
  .home>p:empty,.home>.row:empty{display:none}
  #io:empty{display:none}
@@ -95,6 +114,13 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
  .result>.wrong{grid-row:3;overflow:auto;columns:3;text-align:left}
  .result>.wrong h2{column-span:all}
  .result>.main{grid-row:4;max-width:400px;justify-self:center}
+}
+@media(min-width:900px) and (min-height:500px) and (max-height:600px){
+ #app{padding-block:1.2vh;row-gap:1.2vh}
+ #ans{gap:1vh}#ans .opt{min-height:40px;font-size:1.05em;padding-block:4px}
+ #after .card{padding:6px 12px}#after .note{font-size:14px}#after{gap:1vh}
+ .home>.card{padding:6px 12px}.home .main{min-height:40px}.home h1{font-size:19px}.home h2{margin-bottom:2px;font-size:15px}
+ .home .lessons .row{margin-top:0!important}.home button{min-height:32px}.home .two>button{min-height:36px}
 }
 @media(min-width:1500px) and (min-height:500px){.words tbody{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
@@ -154,6 +180,7 @@ function say(t,rate=1){
 }
 
 /* cards */
+const LS=Array.from({length:25},(_,i)=>i+1);
 let ITEMS=[],BY={},CARDS=[],CK={};
 function makeCards(){
   ITEMS.forEach(it=>{
@@ -237,14 +264,14 @@ function home(){
   const chip=(k,v,label,on,color)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${on&&color?`style="background:${color}"`:''}>${label}</button>`;
   app.innerHTML=`<h1>নিহোংগো টেস্ট</h1>
   <div class="card"><b>আজ ${bnN(S.pts[day()]||0)}</b> পয়েন্ট · মোট ${bnN(total())}</div>
-  <div class="card lessons"><h2>লেসন</h2>${[1,2,3].map(l=>`<div class="row">${chip('lesson',l,'L'+l,s.lessons.includes(l))}<div class="bar"><i style="width:${mastery(l)}%"></i></div><small>দখল ${bnN(mastery(l))}%</small></div>`).join('')}</div>
+  <div class="card lessons"><h2>লেসন <small>(পাশে দখল %)</small></h2><div class="lg">${LS.map(l=>`<div class="row">${chip('lesson',l,'L'+l+(S.tests[l]>=90?'✓':''),s.lessons.includes(l))}<div class="bar"><i style="width:${mastery(l)}%"></i></div><small>${bnN(mastery(l))}%</small></div>`).join('')}</div></div>
+  <div class="row two">${nextStep()<0?'':`<button id="nextstep">▶ পরের ধাপ: ${stepName(PATH[nextStep()])}</button>`}<button id="path">🗺 শেখার পথ</button></div>
   <div class="card opts"><h2>স্কিল</h2><div class="row">${chip('skill','all','সব মিক্সড',s.skill==='all')}${Object.entries(SKILLS).map(([k,[t,c]])=>chip('skill',k,t,s.skill===k,c)).join('')}</div>
   <h2>অংশ</h2><div class="row">${Object.entries(SECTIONS).map(([k,t])=>chip('section',k,t,s.sections.includes(k))).join('')}</div>
   <h2>উৎস</h2><div class="row">${chip('source','mix','নতুন ও মিশ্র',s.source==='mix')}${chip('source','basket',`ভুল ঝুড়ি ${bnN(basket.length)} (আজকের ${bnN(due)})`,s.source==='basket')}</div>
   <div class="row">${chip('audio',1,s.audio?'🔊 অডিও চালু':'🔇 অডিও বন্ধ',s.audio)}${chip('auto',1,'নিজে থেকে পরেরটা',s.auto)}${chip('romaji',1,'রোমাজি চিপ',s.romaji)}</div></div>
   <button class="main" id="start" ${n?'':'disabled'}>${n?'শুরু করো':'এই বাছাইয়ে কোনো প্রশ্ন নেই'}</button>
   <button class="main alt" id="test">ফাইনাল টেস্ট (একটি লেসন, ৯০%-এ পাস)</button>
-  <div class="row">${[1,2,3].map(l=>S.tests[l]!=null?`<small class="card" style="margin:0">L${l} সেরা ${bnN(S.tests[l])}% ${S.tests[l]>=90?'✓ পাস':''}</small>`:'').join('')}</div>
   <div class="row"><button id="words">📖 শব্দ তালিকা</button><button id="exp">⬆ এক্সপোর্ট</button><button id="imp">⬇ ইমপোর্ট</button></div>
   <div id="io"></div><p class="note">${msg}</p>
   <p class="keys note">কিবোর্ড: 1–4 উত্তর · Space/Enter পরের প্রশ্ন · R হিন্ট · A অডিও আবার</p>`;
@@ -263,6 +290,8 @@ function home(){
     const part=(skills,n)=>all.filter(c=>skills.includes(c.skill)&&!used.has(c.id)).filter(c=>n>0&&!used.has(c.id)&&used.add(c.id)&&n--);
     const list=shuffle([...part(['grammar'],12),...part(['reading','listening'],6),...part(['vocab','kanji'],12)]);
     start(list,l)};
+  $('#path').onclick=()=>go('deck',path);
+  if($('#nextstep'))$('#nextstep').onclick=()=>{const s=PATH[nextStep()];if(typeof s==='number'){S.set.lessons=[s];S.set.skill='all';S.set.source='mix';save();start(buildSession(),false)}else go('deck',()=>levels(s))};
   $('#words').onclick=()=>go('words',()=>words(s.lessons[0]));
   $('#exp').onclick=exportData;
   $('#imp').onclick=importUI;
@@ -285,6 +314,8 @@ function merge(text){
     const o=JSON.parse(text);if(!o||typeof o.prog!=='object')throw 0;
     for(const[k,v]of Object.entries(o.prog))if(CK[k]&&(!S.prog[k]||(v.last||0)>(S.prog[k].last||0)))S.prog[k]=v;
     for(const k of['pts','tests'])for(const[d,v]of Object.entries(o[k]||{}))if(Number.isFinite(v))S[k][d]=Math.max(S[k][d]||0,v);
+    for(const[k,v]of Object.entries(o.drill||{}))if(Number.isFinite(v?.last)&&Number.isFinite(v?.best)){S.drill??={};const c=S.drill[k];S.drill[k]={...(c&&c.t>v.t?c:v),best:Math.max(v.best,c?.best||0)}}
+    for(const[k,v]of Object.entries(o.kw||{}))if(Number.isFinite(v)){S.kw??={};S.kw[k]=Math.max(S.kw[k]||0,v)}
     save();msg='✓ ডেটা মার্জ হয়েছে।';
   }catch(e){msg='✗ লেখাটি সঠিক ব্যাকআপ নয়।'}
   home();
@@ -295,7 +326,7 @@ $('#file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge);e.ta
 function words(l){
   app.className='words';
   app.innerHTML=`<div class="row"><button id="hm">← হোম</button></div><h1>লেসন ${bnN(l)} এর শব্দ</h1>
-  <div class="row"><button id="prev" ${l>1?'':'disabled'}>◀ আগের লেসন</button><button id="next" ${l<3?'':'disabled'}>পরের লেসন ▶</button></div>
+  <div class="row"><button id="prev" ${l>1?'':'disabled'}>◀ আগের লেসন</button><button id="next" ${l<25?'':'disabled'}>পরের লেসন ▶</button></div>
   <div class="card"><table>${ITEMS.filter(i=>i.lesson===l&&i.mode==='vocab').map(i=>`<tr><td class="ja">${ruby(i.jp,true)}<br><small>${romaji(i.jp)}</small></td><td>${esc(i.bn)}</td><td><button class="chip sp" data-v="${i.id}" aria-label="শুনুন">🔊</button></td></tr>`).join('')}</table></div>`;
   $('#hm').onclick=back;
   $('#prev').onclick=()=>{words(l-1);scrollTo(0,0)};$('#next').onclick=()=>{words(l+1);scrollTo(0,0)};
@@ -367,7 +398,8 @@ function show(){
   if(C.speech&&m.startsWith('listen')&&S.set.audio)say(C.speech);
 }
 function audioUI(){
-  const none=('speechSynthesis'in window)&&voices.length&&!voices.some(v=>/^ja/i.test(v.lang));
+  if(!('speechSynthesis'in window))return '<div class="note">এখানে সাউন্ড চলে না। ফাইলটি Chrome-এ খুলুন।</div>';
+  const none=voices.length&&!voices.some(v=>/^ja/i.test(v.lang));
   return `<div class="row" style="justify-content:center"><button class="play alt" data-v="1">▶ 1x</button><button class="play" data-v="0.75">▶ 0.75x</button></div>${none?'<div class="note">ফোনে জাপানি ভয়েস পাওয়া যায়নি। Settings → Text-to-speech থেকে Japanese ডাউনলোড করুন।</div>':''}`;
 }
 function paintHints(){
@@ -447,7 +479,7 @@ function settle(ok){
   const line=ok?`✓ ঠিক! +${bnN(pts)}${combo?' (কম্বো!)':''}`:'✗ ভুল';
   const right=!ok&&(c.mode==='word_order'||c.mode==='build')?`<div class="ja">সঠিক: ${ruby(C.ans,true)}</div>`:'';
   const note=!ok&&!Q.test?(C.note||(C.it?`${esc(plain(C.it.jp))} (${esc(kana(C.it.jp))}) = ${esc(C.it.bn)}`:'লাল হওয়া জোড়াগুলো আবার দেখে নিন।')):'';
-  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${line}</b>${right}${note?`<div class="note">${note}</div>`:''}</div><button class="main" id="next">পরের প্রশ্ন →</button>`;
+  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${line}</b>${right}${note?`<div class="note">${note.replace(RB,'<ruby>$1<rt>$2</rt></ruby>')}</div>`:''}</div><button class="main" id="next">পরের প্রশ্ন →</button>`;
   $('#next').onclick=next;
   if(ok&&S.set.auto)timer=setTimeout(next,800);
   else $('#next').scrollIntoView({block:'nearest'});
@@ -465,6 +497,12 @@ function finish(){
   $('#hm').onclick=back;scrollTo(0,0);
 }
 addEventListener('keydown',e=>{
+  if(view==='drill'&&!e.ctrlKey&&!e.metaKey){
+    if(/^[1-4]$/.test(e.key))drillPick(+e.key-1);
+    else if(e.key===' '||e.key==='Enter'){if(G.q.done){e.preventDefault();drillNext()}}
+    else if(e.key.toLowerCase()==='a'&&(G.q.speech||G.q.done&&G.q.after))say(G.q.speech||G.q.after);
+    return;
+  }
   if(view!=='quiz'||!Q?.c||e.ctrlKey||e.metaKey)return;
   if(/^[1-4]$/.test(e.key))choose?.(Q.c.opts?+e.key-1:99);
   else if((e.key===' '||e.key==='Enter')&&Q.c.done){e.preventDefault();next()}
@@ -472,9 +510,283 @@ addEventListener('keydown',e=>{
   else if(e.key.toLowerCase()==='a'&&Q.c.speech&&(Q.c.m.startsWith('listen')||Q.c.done))say(Q.c.speech);
 });
 
+/* ===== কানা টেস্ট ও ড্রিল: সব প্রশ্ন কোডে তৈরি ===== */
+const R=n=>Math.random()*n|0, pick=a=>a[R(a.length)];
+
+/* --- সংখ্যা থেকে কানা --- */
+const D=['','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+const HUN=['','ひゃく','にひゃく','さんびゃく','よんひゃく','ごひゃく','ろっぴゃく','ななひゃく','はっぴゃく','きゅうひゃく'];
+const THO=['','せん','にせん','さんぜん','よんせん','ごせん','ろくせん','ななせん','はっせん','きゅうせん'];
+function numKana(n){
+  const man=n/10000|0, r=n%10000, t=(r%100)/10|0;
+  return (man?numKana(man)+'まん':'')+THO[r/1000|0]+HUN[(r%1000)/100|0]+(t?(t>1?D[t]:'')+'じゅう':'')+D[r%10];
+}
+const yenKana=n=>n%10===4?numKana(n).replace(/よん$/,'よ')+'えん':numKana(n)+'えん';
+const HOUR=['','いちじ','にじ','さんじ','よじ','ごじ','ろくじ','しちじ','はちじ','くじ','じゅうじ','じゅういちじ','じゅうにじ'];
+const MIN1=['','いっぷん','にふん','さんぷん','よんぷん','ごふん','ろっぷん','ななふん','はっぷん','きゅうふん'];
+function minKana(m){
+  if(m===30)return 'はん';
+  const t=m/10|0,u=m%10;
+  if(!u)return (t>1?D[t]:'')+'じゅっぷん';
+  return (t?(t>1?D[t]:'')+'じゅう':'')+MIN1[u];
+}
+const timeKana=([h,m])=>HOUR[h]+(m?minKana(m):'');
+const MONTH=['','いちがつ','にがつ','さんがつ','しがつ','ごがつ','ろくがつ','しちがつ','はちがつ','くがつ','じゅうがつ','じゅういちがつ','じゅうにがつ'];
+const DAYSP={1:'ついたち',2:'ふつか',3:'みっか',4:'よっか',5:'いつか',6:'むいか',7:'なのか',8:'ようか',9:'ここのか',10:'とおか',14:'じゅうよっか',17:'じゅうしちにち',19:'じゅうくにち',20:'はつか',24:'にじゅうよっか',27:'にじゅうしちにち',29:'にじゅうくにち'};
+const dayKana=d=>DAYSP[d]||numKana(d)+'にち';
+const dateKana=([m,d])=>MONTH[m]+dayKana(d);
+const WD=['日','月','火','水','木','金','土'], WDK=['にちようび','げつようび','かようび','すいようび','もくようび','きんようび','どようび'], WDB=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const CNT={
+  'つ':['জিনিস (সাধারণ)',['ひとつ','ふたつ','みっつ','よっつ','いつつ','むっつ','ななつ','やっつ','ここのつ','とお']],
+  '人':['মানুষ',['ひとり','ふたり','さんにん','よにん','ごにん','ろくにん','ななにん','はちにん','きゅうにん','じゅうにん']],
+  '枚':['পাতলা জিনিস',['いちまい','にまい','さんまい','よんまい','ごまい','ろくまい','ななまい','はちまい','きゅうまい','じゅうまい']],
+  '台':['যন্ত্র / গাড়ি',['いちだい','にだい','さんだい','よんだい','ごだい','ろくだい','ななだい','はちだい','きゅうだい','じゅうだい']],
+  '本':['লম্বা জিনিস',['いっぽん','にほん','さんぼん','よんほん','ごほん','ろっぽん','ななほん','はっぽん','きゅうほん','じゅっぽん']],
+  '匹':['ছোট প্রাণী',['いっぴき','にひき','さんびき','よんひき','ごひき','ろっぴき','ななひき','はっぴき','きゅうひき','じゅっぴき']],
+  '回':['বার (কতবার)',['いっかい','にかい','さんかい','よんかい','ごかい','ろっかい','ななかい','はっかい','きゅうかい','じゅっかい']],
+  '階':['তলা',['いっかい','にかい','さんがい','よんかい','ごかい','ろっかい','ななかい','はっかい','きゅうかい','じゅっかい']],
+  '歳':['বয়স',['いっさい','にさい','さんさい','よんさい','ごさい','ろくさい','ななさい','はっさい','きゅうさい','じゅっさい']],
+};
+
+const comma=n=>n.toLocaleString('en-US');
+const between=(a,b)=>a+R(b-a+1);
+function near(n){
+  const s=String(n), v=[n+1,n-1,n+10,n-10,n+100,n-100,n*10,Math.round(n/10),n+300,n-300,n+1000];
+  if(s.length>1)v.push(+(s[1]+s[0]+s.slice(2)));
+  return pick(v.filter(x=>x>=0&&x<100000&&x!==n));
+}
+const nKana=n=>n?numKana(n):'ゼロ';
+const ageKana=n=>n===20?'はたち':numKana(n).replace(/いち$/,'いっ').replace(/はち$/,'はっ').replace(/じゅう$/,'じゅっ')+'さい';
+Object.assign(CNT,{
+  '個':['ছোট জিনিস',['いっこ','にこ','さんこ','よんこ','ごこ','ろっこ','ななこ','はっこ','きゅうこ','じゅっこ']],
+  '冊':['বই / খাতা',['いっさつ','にさつ','さんさつ','よんさつ','ごさつ','ろくさつ','ななさつ','はっさつ','きゅうさつ','じゅっさつ']],
+  '杯':['কাপ / গ্লাস',['いっぱい','にはい','さんばい','よんはい','ごはい','ろっぱい','ななはい','はっぱい','きゅうはい','じゅっぱい']],
+});
+const DIG=['ゼロ','いち','に','さん','よん','ご','ろく','なな','はち','きゅう'];
+const phoneKana=s=>s.split('-').map(p=>[...p].map(c=>DIG[c]).join(' ')).join(' の ');
+const digits=n=>Array.from({length:n},()=>R(10)).join('');
+
+/* --- মান-ভিত্তিক স্তর: gen, দেখানোর রূপ, কানা, কাছাকাছি ভুল, বাক্য --- */
+const val=(gen,show,kana,near,sent,tag)=>({gen,show,kana,near,sent:sent||(k=>k+'です。'),tag});
+const vNum=g=>val(g,comma,nKana,near);
+const vPrice=g=>val(g,n=>comma(n)+'円',yenKana,near,k=>'これは '+k+'です。');
+const vAge=g=>val(g,n=>n+'歳',ageKana,n=>Math.max(1,pick([n+1,n-1,n+10,n-10,n>10?+String(n).split('').reverse().join(''):n+2])||n+3),k=>'わたしは '+k+'です。');
+const showTime=([h,m,ap])=>(ap===undefined?'':['午前','午後'][ap])+h+':'+String(m).padStart(2,'0');
+const kTime=([h,m,ap])=>(ap===undefined?'':['ごぜん ','ごご '][ap])+timeKana([h,m]);
+const vTime=g=>val(g,showTime,kTime,([h,m,ap])=>pick([[h%12+1,m,ap],[(h+10)%12+1,m,ap],[h,(m+30)%60,ap],[h,(m+5)%60,ap],[pick([4,7,9]),m,ap],[h,m,ap===undefined?ap:1-ap]]),k=>'いま '+k+'です。');
+const vMonth=val(()=>between(1,12),m=>m+'月',m=>MONTH[m],m=>pick([m%12+1,(m+10)%12+1,4,7,9]));
+const vDay=g=>val(g,d=>d+'日',dayKana,d=>pick([d%31+1,d>10?d-10:d+10,4,8,14,20,24]),k=>'きょうは '+k+'です。');
+const vDate=val(()=>[between(1,12),between(1,28)],([m,d])=>m+'月'+d+'日',dateKana,([m,d])=>pick([[m%12+1,d],[m,d%28+1],d<=12?[d,m]:[m,d>10?d-10:d+10],[pick([4,7,9]),d]]),k=>'きょうは '+k+'です。');
+const vCount=list=>val(()=>[pick(list),between(1,10)],([c,n])=>n+c,([c,n])=>CNT[c][1][n-1],([c,n])=>[pick([c,c,pick(list)]),(n-1+pick([0,1,9,2,5]))%10+1],null,([c])=>CNT[c][0]);
+
+function variants(T,v){
+  const out=[],k=new Set([T.kana(v)]),s=new Set([T.show(v)]);
+  for(let i=0;out.length<3&&i<300;i++){
+    const w=i<60?T.near(v):T.gen();
+    if(!k.has(T.kana(w))&&!s.has(T.show(w))){k.add(T.kana(w));s.add(T.show(w));out.push(w)}
+  }
+  return out;
+}
+const big=(t,ja=true)=>`<div class="big${ja?' ja':''}">${esc(t)}</div>`;
+const say1=(k,sent)=>S.set.sent?sent(k):k;
+/* শোনা → পড়া → শোনা → উল্টো */
+const kindOf=(i,audio)=>audio?['hear','read','hear','rev'][i%4]:['read','rev'][i%2];
+const num=T=>(i,audio)=>{
+  const v=T.gen(),k=T.kana(v),kind=kindOf(i,audio),vs=[v,...variants(T,v)],note=`${T.show(v)} = ${k}`;
+  const tag=T.tag?`<div><small>${T.tag(v)}</small></div>`:'';
+  if(kind==='hear'){const sp=say1(k,T.sent);return{title:'শুনে সঠিকটি বাছুন',q:audioUI()+tag,speech:sp,auto:true,opts:vs.map(T.show),ans:T.show(v),note}}
+  if(kind==='read')return{title:'কীভাবে পড়ে?',q:big(T.show(v))+tag,after:k,opts:vs.map(T.kana),ans:k,note};
+  return{title:'কোনটি বোঝাচ্ছে?',q:big(k)+tag,after:k,opts:vs.map(T.show),ans:T.show(v),note};
+};
+const phone=(i,audio)=>{
+  const room=Math.random()<.3, v=room?digits(3):digits(3)+'-'+digits(4);
+  const mut=()=>[...v].map(c=>c==='-'||Math.random()>.3?c:String(R(10))).join('');
+  const set=new Set([v]);while(set.size<4)set.add(mut());
+  const k=phoneKana(v),vs=[...set],note=`${v} = ${k}`;
+  if(audio&&i%3!==1)return{title:'শুনে নম্বরটি বাছুন',q:audioUI(),speech:say1(k,x=>'ばんごうは '+x+'です。'),auto:true,opts:vs,ans:v,note};
+  return{title:'কোন নম্বর?',q:big(k),after:k,opts:vs,ans:v,note};
+};
+/* বার */
+const wdName=i=>WDK[i];
+const weekShift=(shift,lead,verb,ask,bnq)=>(i,audio)=>{
+  const given=R(7),ans=(given+shift+7)%7,k=lead+'は '+wdName(given)+verb+'。'+ask+'は？';
+  const opts=[ans,...shuffle([0,1,2,3,4,5,6].filter(x=>x!==ans)).slice(0,3)].map(x=>WDB[x]);
+  return{title:bnq,q:audio?audioUI():big(k),speech:audio?k:null,auto:audio,after:audio?null:wdName(ans),opts,ans:WDB[ans],note:`${k} → ${wdName(ans)} (${WDB[ans]})`};
+};
+/* স্থির শব্দ: [কানা, বাংলা] */
+const word=(list,sent)=>(i,audio)=>{
+  const w=pick(list),oth=shuffle(list.filter(x=>x[1]!==w[1])).slice(0,3),vs=[w,...oth],kind=kindOf(i,audio),note=`${w[0]} = ${w[1]}`;
+  if(kind==='hear')return{title:'শুনে অর্থ বাছুন',q:audioUI(),speech:say1(w[0],sent),auto:true,opts:vs.map(x=>x[1]),ans:w[1],note};
+  if(kind==='read')return{title:'অর্থ কী?',q:big(w[0]),after:w[0],opts:vs.map(x=>x[1]),ans:w[1],note};
+  return{title:'জাপানিজে কোনটি?',q:big(w[1],false),after:w[0],opts:vs.map(x=>x[0]),ans:w[0],note};
+};
+const pairs=list=>(i,audio)=>{
+  const p=pick(list),dir=i%2,q=p[dir],a=p[1-dir],oth=shuffle(list.filter(x=>x!==p)).slice(0,3).map(x=>x[1-dir]);
+  return{title:dir?'নিজের পরিবার বলতে কোনটি?':'অন্যের পরিবার বলতে কোনটি?',q:big(q)+`<div>${p[2]}</div>`+(audio?audioUI():''),speech:q,after:a,opts:[a,...oth],ans:a,note:`${p[0]} ↔ ${p[1]} (${p[2]})`};
+};
+const POS1=[['うえ','ওপরে'],['した','নিচে'],['まえ','সামনে'],['うしろ','পেছনে']];
+const POS2=[['なか','ভেতরে'],['そと','বাইরে'],['となり','পাশে (লাগোয়া)'],['ちかく','কাছে']];
+const POS3=[['みぎ','ডানে'],['ひだり','বামে'],['あいだ','মাঝখানে']];
+const posSent=k=>'ねこは はこの '+k+'に います。';
+const OWN=[['ちち','আমার বাবা'],['はは','আমার মা'],['あに','আমার বড় ভাই'],['あね','আমার বড় বোন'],['おとうと','আমার ছোট ভাই'],['いもうと','আমার ছোট বোন'],['りょうしん','আমার বাবা-মা']];
+const THEIR=[['おとうさん','অন্যের বাবা'],['おかあさん','অন্যের মা'],['おにいさん','অন্যের বড় ভাই'],['おねえさん','অন্যের বড় বোন'],['おとうとさん','অন্যের ছোট ভাই'],['いもうとさん','অন্যের ছোট বোন'],['ごりょうしん','অন্যের বাবা-মা']];
+const FAMP=OWN.map((o,i)=>[o[0],THEIR[i][0],o[1].replace('আমার ','')]);
+const TD=[['おととい','গত পরশু'],['きのう','গতকাল'],['きょう','আজ'],['あした','আগামীকাল'],['あさって','আগামী পরশু'],['けさ','আজ সকাল'],['ゆうべ','গত রাত']];
+const TW=[['せんしゅう','গত সপ্তাহ'],['こんしゅう','এই সপ্তাহ'],['らいしゅう','আগামী সপ্তাহ'],['せんげつ','গত মাস'],['こんげつ','এই মাস'],['らいげつ','আগামী মাস'],['きょねん','গত বছর'],['ことし','এই বছর'],['らいねん','আগামী বছর']];
+const TM=[['まいにち','প্রতিদিন'],['まいあさ','প্রতি সকালে'],['まいばん','প্রতি রাতে'],['まいしゅう','প্রতি সপ্তাহে'],['まいつき','প্রতি মাসে'],['まいとし','প্রতি বছর']];
+const tSent=k=>k+'は やすみです。';
+
+/* --- কানা --- */
+const rows=s=>s.split(' ');
+const HIRA=rows('あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や ゆ よ ら り る れ ろ わ を ん');
+const DAKU=rows('が ぎ ぐ げ ご ざ じ ず ぜ ぞ だ ぢ づ で ど ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ');
+const YOU=[...'きしちにひみりぎじびぴ'].flatMap(c=>[...'ゃゅょ'].map(y=>c+y));
+const kata=c=>c.replace(/[ぁ-ゖ]/g,x=>String.fromCharCode(x.charCodeAt(0)+96));
+const SIMH=['ぬめ','ねれわ','るろ','はほまよ','さきち','いりこ','あおめぬ','くへ','つうし','たなに'];
+const SIMK=['シツソンミ','ソンリ','クタケワ','ウワフラヲ','コユヨロ','チテラ','ナメノ','スヌマ','アマヤ','セヒ','ルレ','オホ'];
+const KANA={
+  hira:HIRA, kata:HIRA.map(kata), daku:[...DAKU,...DAKU.map(kata)], you:[...YOU,...YOU.map(kata)],
+  simh:[...new Set(SIMH.join(''))], simk:[...new Set(SIMK.join(''))],
+};
+const rom=c=>({'を':'o (wo)','ヲ':'o (wo)','ぢ':'ji (di)','ヂ':'ji (di)','づ':'zu (du)','ヅ':'zu (du)'}[c]||romaji(c));
+const sound=c=>rom(c).split(' ')[0];
+const isK=c=>/[ァ-ヶ]/.test(c);
+function kanaQ(id,i,audio,used){
+  const set=KANA[id], miss=S.kw||{};
+  // ভুল হওয়া অক্ষর বেশি আসে
+  const bag=set.filter(c=>!used.has(c)).flatMap(c=>Array(1+Math.min(miss[c]||0,4)*2).fill(c));
+  const c=pick(bag.length?bag:set);used.add(c);
+  const groups=(isK(c)?SIMK:SIMH).filter(g=>g.includes(c)).join('');
+  const script=set.filter(x=>isK(x)===isK(c));
+  const others=[],seen=new Set([sound(c)]);
+  const add=list=>{for(const x of shuffle([...list])){if(others.length>=3)break;if(x!==c&&!seen.has(sound(x))){seen.add(sound(x));others.push(x)}}};
+  add(groups);add(script.filter(x=>x.slice(-1)===c.slice(-1)||sound(x)[0]===sound(c)[0]));add(script);
+  const all=[c,...others];
+  const kind=id.startsWith('sim')?(audio?['hear','rev','read'][i%3]:['rev','read'][i%2]):(audio?['read','rev','hear'][i%3]:['read','rev'][i%2]);
+  const note=`${c} = ${rom(c)}`, key=c;
+  if(kind==='read')return{title:'উচ্চারণ কী?',q:big(c),after:c,opts:all.map(rom),ans:rom(c),note,key};
+  if(kind==='rev')return{title:'কোন অক্ষরটি?',q:big(rom(c),false),after:c,opts:all,ans:c,note,key,kana:true};
+  return{title:'শুনে অক্ষরটি বাছুন',q:audioUI(),speech:c,auto:true,opts:all,ans:c,note,key,kana:true};
+}
+
+
+const row=(a,b)=>HIRA.slice(a,b);
+Object.assign(KANA,{h1:row(0,10),h2:row(10,20),h3:row(20,30),h4:row(30,46),dh:DAKU,dk:DAKU.map(kata),yh:YOU,yk:YOU.map(kata)});
+for(let i=1;i<=4;i++)KANA['k'+i]=KANA['h'+i].map(kata);
+const kq=id=>(i,audio,used)=>{if(KANA[id].every(c=>used.has(c)))used.clear();return kanaQ(id,i,audio,used)};
+const kanaRows=(p,all,sim)=>[['あ・か সারি','a i u e o, ka…'],['さ・た সারি','sa shi su…, ta chi tsu…'],['な・は সারি','na…, ha hi fu…'],['ま・や・ら・わ','ma…, ya yu yo, ra…, wa n'],['সব ৪৬টি','মিশিয়ে'],['একরকম অক্ষর',p==='h'?'ぬ/め, れ/わ/ね, る/ろ':'シ/ツ, ソ/ン, ク/タ']]
+  .map(([n,s],i)=>[p==='k'?n.replace(/[ぁ-ん]/g,kata):n,s,kq(i<4?p+(i+1):i===4?all:sim)]);
+
+/* --- সব বিষয় ও স্তর --- */
+const TOPICS={
+ hira:['হিরাগানা',kanaRows('h','hira','simh')],
+ kata:['কাতাকানা',kanaRows('k','kata','simk')],
+ daku:['দাকুতেন ও যুক্ত ধ্বনি',[['が・ざ・だ・ば・ぱ','হিরাগানা',kq('dh')],['ガ・ザ・ダ・バ・パ','কাতাকানা',kq('dk')],['きゃ・しゅ・ちょ','হিরাগানা',kq('yh')],['キャ・シュ・チョ','কাতাকানা',kq('yk')]]],
+ num:['সংখ্যা',[['০–১০','একক সংখ্যা, শূন্যসহ',num(vNum(()=>between(0,10)))],['১১–৯৯','১৪/৪০, ১৭/৭০ গুলিয়ে যায়',num(vNum(()=>between(11,99)))],
+  ['১০০–৯৯৯','৩০০, ৬০০, ৮০০-এর বিশেষ উচ্চারণ',num(vNum(()=>Math.random()<.4?pick([300,600,800])+R(100):between(100,999)))],['১,০০০–৯,৯৯৯','৩০০০, ৮০০০',num(vNum(()=>Math.random()<.4?pick([1000,3000,8000])+R(1000):between(1000,9999)))],
+  ['১০,০০০ ও বেশি','まん (万)',num(vNum(()=>between(10000,99999)))],['ফোন ও ঘরের নম্বর','অঙ্ক ধরে ধরে, の সহ',phone]]],
+ age:['বয়স',[['১–১০ বছর','いっさい, はっさい, じゅっさい',num(vAge(()=>between(1,10)))],['১১–১৯ বছর','じゅういっさい…',num(vAge(()=>between(11,19)))],['২০–৩০ বছর','২০ = はたち',num(vAge(()=>Math.random()<.2?20:between(20,30)))],['৩১–৯৯ বছর','দশকের গোলমাল',num(vAge(()=>between(31,99)))]]],
+ price:['দাম',[['১–৯৯ ইয়েন','৪円 = よえん',num(vPrice(()=>Math.random()<.2?pick([4,14,24]):between(1,99)))],['১০০–৯৯০ ইয়েন','৩০০, ৬০০, ৮০০',num(vPrice(()=>between(10,99)*10))],['১,০০০–৯,৯৯০ ইয়েন','৩০০০, ৮০০০',num(vPrice(()=>between(10,99)*100))],['১০,০০০ ও বেশি','まん (万)',num(vPrice(()=>between(100,999)*100))]]],
+ time:['সময়',[['ঠিক ঘণ্টা','よじ, しちじ, くじ',num(vTime(()=>[between(1,12),0]))],['সাড়ে (半)','ঠিক ঘণ্টার সাথে মিশিয়ে',num(vTime(()=>[between(1,12),pick([0,30])]))],['৫ মিনিটের ধাপ','ふん / ぷん',num(vTime(()=>[between(1,12),between(1,11)*5]))],['সকাল/বিকেল ও যেকোনো মিনিট','ごぜん / ごご',num(vTime(()=>[between(1,12),R(60),R(2)]))]]],
+ week:['বার',[['বারের নাম','かよう / すいよう / もくよう',word(WDK.map((k,i)=>[k,WDB[i]]),k=>'きょうは '+k+'です。')],['আগামীকাল কী বার','きょうは～。あしたは？',weekShift(1,'きょう','です','あした','আগামীকাল কী বার?')],['গতকাল শুনে আজ','きのうは～でした。',weekShift(1,'きのう','でした','きょう','আজ কী বার?')],['গত পরশু শুনে আজ','おとといは～でした。',weekShift(2,'おととい','でした','きょう','আজ কী বার?')]]],
+ tword:['সময়ের শব্দ',[['দিন','おととい～あさって, けさ, ゆうべ',word(TD,tSent)],['সপ্তাহ, মাস, বছর','せん～ / こん～ / らい～',word(TW,tSent)],['প্রতি- (まい～)','まいにち, まいあさ…',word(TM,tSent)],['সব মিলিয়ে','সব সময়ের শব্দ',word([...TD,...TW,...TM],tSent)]]],
+ date:['তারিখ',[['মাস','しがつ, しちがつ, くがつ',num(vMonth)],['১–১০, ১৪, ২০, ২৪ তারিখ','ついたち, ふつか … はつか',num(vDay(()=>pick([1,2,3,4,5,6,7,8,9,10,14,20,24])))],['১১–৩১ তারিখ','১৭/১৯/২৭/২৯-এর しち/く',num(vDay(()=>between(11,31)))],['মাস ও তারিখ','৪月৬日 ↔ ৬月৪日',num(vDate)]]],
+ count:['কাউন্টার',[['つ ও 人','ひとつ…とお, ひとり, ふたり',num(vCount(['つ','人']))],['台・枚・個','だい / まい / こ',num(vCount(['台','枚','個']))],['冊・本・杯・回','さつ / ほん / はい / かい',num(vCount(['冊','本','杯','回']))],['সব মিলিয়ে','匹, 階সহ',num(vCount(Object.keys(CNT).filter(c=>c!=='歳')))]]],
+ pos:['অবস্থান',[['うえ・した・まえ・うしろ','ওপর, নিচ, সামনে, পেছনে',word(POS1,posSent)],['なか・そと・となり・ちかく','ভেতর, বাইরে, পাশে, কাছে',word(POS2,posSent)],['みぎ・ひだり・あいだ','ডান, বাম, মাঝে',word(POS3,posSent)],['সব মিলিয়ে','১১টি শব্দ',word([...POS1,...POS2,...POS3],posSent)]]],
+ fam:['পরিবার',[['নিজের পরিবার','ちち, はは, あに, あね…',word(OWN,k=>k+'は せんせいです。')],['অন্যের পরিবার','おとうさん, おにいさん…',word(THEIR,k=>k+'は せんせいですか。')],['নিজের ↔ অন্যের','あに ↔ おにいさん',pairs(FAMP)]]],
+};
+/* শেখার পথ: ওপর থেকে নিচে */
+const PATH=['hira','kata','daku','num','age','price','time','week','tword','date','count','pos','fam'];
+const lv=(t,i)=>S.drill?.[t+':'+i];
+const stepName=s=>typeof s==='number'?'লেসন '+bnN(s):TOPICS[s][0];
+const passedLv=t=>TOPICS[t][1].filter((_,i)=>(lv(t,i)?.best||0)>=8).length;
+const stepDone=s=>typeof s==='number'?(S.tests[s]||0)>=90:passedLv(s)===TOPICS[s][1].length;
+const nextStep=()=>PATH.findIndex(s=>!stepDone(s));
+function openStep(s){
+  if(typeof s==='number'){S.set.lessons=[s];S.set.skill='all';S.set.source='mix';save();back();return}
+  levels(s);scrollTo(0,0);
+}
+function path(){
+  app.className='deck';Q=null;
+  const now=nextStep();
+  app.innerHTML=`<div class="row top"><button id="hm">← হোম</button><h1>শেখার পথ</h1><button id="snd">🔊 সাউন্ড পরীক্ষা</button></div>
+  <div class="cards path">${PATH.map((s,i)=>{const d=stepDone(s),info=typeof s==='number'?(S.tests[s]!=null?`টেস্ট ${bnN(S.tests[s])}%`:'৯০% টেস্টে পাস'):`${bnN(passedLv(s))}/${bnN(TOPICS[s][1].length)} স্তর পাস`;
+    return`<button class="step${d?' done':''}${i===now?' now':''}" data-v="${i}"><span class="no">${d?'✓':bnN(i+1)}</span><span><b>${stepName(s)}</b><small>${info}</small></span></button>`}).join('')}</div>
+  <p class="note" id="sndmsg">ওপর থেকে ধাপে ধাপে এগোন। ড্রিলে ১০-এ ৮ পেলে স্তর পাস।</p>`;
+  $('#hm').onclick=back;
+  $('#snd').onclick=()=>{
+    const m=$('#sndmsg');
+    if(!('speechSynthesis'in window)){m.textContent='এই অ্যাপে কথা বলার সুবিধা নেই। ফাইলটি Chrome-এ খুলুন।';return}
+    loadV();say('こんにちは。きょうは いいてんきです。');
+    m.textContent=!voices.length?'ভয়েস তালিকা পাওয়া যায়নি। শব্দ না শুনলে Chrome-এ খুলুন।':voices.some(v=>/^ja/i.test(v.lang))?'জাপানি ভয়েস আছে। শব্দ না শুনলে মিডিয়া ভলিউম দেখুন।':'জাপানি ভয়েস নেই। ফোনের Text-to-speech থেকে Japanese নামান।';
+  };
+  on('.step',v=>openStep(PATH[+v]));
+}
+function levels(t){
+  app.className='deck';Q=null;view='deck';
+  const [name,list]=TOPICS[t], next=list.findIndex((_,i)=>(lv(t,i)?.best||0)<8);
+  app.innerHTML=`<div class="row top"><button id="hm">← পথ</button><h1>${name}</h1><button id="sent" class="chip" aria-pressed="${!!S.set.sent}">বাক্যে শোনা: ${S.set.sent?'চালু':'বন্ধ'}</button></div>
+  <div class="cards levels">${list.map(([n,sub],i)=>{const s=lv(t,i),d=(s?.best||0)>=8;return`<button class="step${d?' done':''}${i===next?' now':''}" data-v="${i}"><span class="no">${d?'✓':bnN(i+1)}</span><span><b>${n}</b><small>${sub}</small><small>${s?`শেষ ${bnN(s.last)}/১০ · সেরা ${bnN(s.best)}/১০`:'এখনো খেলা হয়নি'}</small></span></button>`}).join('')}</div>
+  <p class="note">১০টি প্রশ্ন, ৮টি ঠিক হলে স্তর পাস। ১ থেকে শুরু করুন।</p>`;
+  $('#hm').onclick=path;
+  $('#sent').onclick=()=>{S.set.sent=!S.set.sent;save();levels(t)};
+  on('.step',v=>startDrill(t,+v));
+}
+let G=null;
+function startDrill(d,id){
+  G={d,id,i:0,right:0,used:new Set(),seen:new Set(),wrong:[]};
+  view='drill';drillShow();scrollTo(0,0);
+}
+function drillShow(){
+  clearTimeout(timer);app.className='quiz';
+  const audio=S.set.audio&&'speechSynthesis'in window;
+  const L=TOPICS[G.d][1][G.id];
+  let q;for(let n=0;n<20;n++){q=L[2](G.i,audio,G.used);if(!G.seen.has(q.title+q.ans+q.note))break}
+  G.seen.add(q.title+q.ans+q.note);
+  G.q=q;q.opts=q.fixed?q.opts:shuffle(q.opts);q.done=false;
+  const name=TOPICS[G.d][0]+' · স্তর '+bnN(G.id+1);
+  app.innerHTML=`<div class="row top"><button id="hm" aria-label="ফিরে যান">←</button><div class="bar"><i style="width:${G.i*10}%"></i></div><small>${bnN(G.i+1)}/১০</small><button id="mute">${S.set.audio?'🔊':'🔇'}</button></div>
+  <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:#FFE066">${name}</small><b>${q.title}</b></div>
+  <div class="card q" id="q">${q.q}</div>
+  <div class="row tools">${q.speech||q.after?'<button class="chip" id="again">🔊 শুনুন</button>':''}</div>
+  <div class="side"><div id="ans">${q.opts.map((o,i)=>`<button class="opt ja" data-v="${i}"><span class="n">${i+1}</span><span${q.kana?' style="font-size:1.5em"':''}>${esc(o)}</span></button>`).join('')}</div><div id="after"></div></div>`;
+  $('#hm').onclick=()=>levels(G.d);
+  $('#mute').onclick=()=>{S.set.audio=!S.set.audio;save();drillShow()};
+  if($('#again')){$('#again').onclick=()=>say(q.speech||q.after);if(!q.speech)$('#again').hidden=true}
+  on('.play',v=>say(q.speech,+v));
+  on('.opt',v=>drillPick(+v));
+  if(q.auto&&audio)say(q.speech);
+}
+function drillPick(i){
+  const q=G.q;if(q.done||i>=q.opts.length)return;q.done=true;
+  const ok=q.opts[i]===q.ans,b=app.querySelectorAll('.opt');
+  b[i].classList.add(ok?'ok':'bad');b[i].insertAdjacentHTML('beforeend',`<b style="margin-left:auto">${ok?'✓':'✗'}</b>`);
+  if(!ok){const j=q.opts.indexOf(q.ans);b[j].classList.add('ok');b[j].insertAdjacentHTML('beforeend','<b style="margin-left:auto">✓</b>')}
+  b.forEach(x=>x.disabled=true);
+  if(q.key){S.kw??={};S.kw[q.key]=ok?Math.max((S.kw[q.key]||0)-1,0):(S.kw[q.key]||0)+1}
+  if(ok){G.right++;S.pts[day()]=(S.pts[day()]||0)+10}else G.wrong.push(q.note);
+  save();
+  if($('#again'))$('#again').hidden=false;
+  if(q.after&&S.set.audio)say(q.after);
+  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${ok?'✓ ঠিক! +১০':'✗ ভুল'}</b>${ok?'':`<div class="ja">${esc(q.note)}</div>`}</div><button class="main" id="next">${G.i<9?'পরের প্রশ্ন →':'ফলাফল দেখুন'}</button>`;
+  $('#next').onclick=drillNext;
+  if(ok&&S.set.auto)timer=setTimeout(drillNext,900);else $('#next').scrollIntoView({block:'nearest'});
+}
+function drillNext(){
+  clearTimeout(timer);if(view!=='drill'||!G.q.done)return;
+  if(++G.i<10)return drillShow();
+  S.drill??={};const k=G.d+':'+G.id,old=S.drill[k];
+  S.drill[k]={last:G.right,best:Math.max(G.right,old?.best||0),t:Date.now()};save();
+  view='deck';app.className='result';
+  app.innerHTML=`<h1>${G.right>=8?'স্তর পাস ✓':'আরেকবার চেষ্টা করুন (৮টি লাগবে)'}</h1><div class="card"><div class="big">${bnN(G.right)}/১০</div></div>
+  ${G.wrong.length?`<div class="card wrong"><h2>যেগুলো আবার দেখবেন</h2>${[...new Set(G.wrong)].map(x=>`<div class="ja">• ${esc(x)}</div>`).join('')}</div>`:''}
+  <div class="row" style="justify-content:center"><button class="alt" id="re">আবার ১০টি</button>${G.right>=8&&G.id+1<TOPICS[G.d][1].length?'<button class="alt" id="nl">পরের স্তর →</button>':''}<button id="hm">স্তরে ফিরুন</button></div>`;
+  $('#re').onclick=()=>startDrill(G.d,G.id);$('#hm').onclick=()=>levels(G.d);if($('#nl'))$('#nl').onclick=()=>startDrill(G.d,G.id+1);
+}
+
 (async()=>{
   try{
-    const data=window.DATA||await Promise.all([1,2,3].map(l=>fetch(`lesson-0${l}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})));
+    const data=window.DATA||await Promise.all(LS.map(l=>fetch(`lesson-${String(l).padStart(2,'0')}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})));
     ITEMS=data.flatMap(d=>d.items);makeCards();home();
     if(!ART&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
     if(!ART)navigator.storage?.persist?.();

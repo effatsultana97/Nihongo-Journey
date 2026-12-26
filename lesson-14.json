@@ -1,0 +1,1582 @@
+{
+ "lesson": 14,
+ "items": [
+  {
+   "id": "L14v01",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "つけます",
+   "bn": "(বাতি/যন্ত্র) চালু করা",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v02",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "消[け]します",
+   "bn": "বন্ধ করা / নেভানো",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v03",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "開[あ]けます",
+   "bn": "খোলা",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v04",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "閉[し]めます",
+   "bn": "বন্ধ করা (দরজা-জানালা)",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v05",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "急[いそ]ぎます",
+   "bn": "তাড়া করা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v06",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "待[ま]ちます",
+   "bn": "অপেক্ষা করা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v07",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "止[と]めます",
+   "bn": "থামানো / পার্ক করা",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v08",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "曲[ま]がります",
+   "bn": "মোড় নেওয়া",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v09",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "持[も]ちます",
+   "bn": "ধরা / বহন করা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v10",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "取[と]ります",
+   "bn": "তুলে নেওয়া / এগিয়ে দেওয়া",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v11",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "手伝[てつだ]います",
+   "bn": "সাহায্য করা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v12",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "呼[よ]びます",
+   "bn": "ডাকা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v13",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "話[はな]します",
+   "bn": "কথা বলা",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v14",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "見[み]せます",
+   "bn": "দেখানো",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v15",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "教[おし]えます",
+   "bn": "জানিয়ে দেওয়া (ঠিকানা ইত্যাদি)",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v16",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "始[はじ]めます",
+   "bn": "শুরু করা",
+   "pos": "verb",
+   "subtag": "g2"
+  },
+  {
+   "id": "L14v17",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "降[ふ]ります",
+   "bn": "(বৃষ্টি) পড়া",
+   "pos": "verb",
+   "subtag": "g1"
+  },
+  {
+   "id": "L14v18",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "コピーします",
+   "bn": "কপি করা",
+   "pos": "verb",
+   "subtag": "g3"
+  },
+  {
+   "id": "L14v19",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "エアコン",
+   "bn": "এয়ার কন্ডিশনার",
+   "pos": "noun",
+   "subtag": "katakana"
+  },
+  {
+   "id": "L14v20",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "パスポート",
+   "bn": "পাসপোর্ট",
+   "pos": "noun",
+   "subtag": "katakana"
+  },
+  {
+   "id": "L14v21",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "名前[なまえ]",
+   "bn": "নাম",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v22",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "住所[じゅうしょ]",
+   "bn": "ঠিকানা",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v23",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "地図[ちず]",
+   "bn": "মানচিত্র",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v24",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "塩[しお]",
+   "bn": "লবণ",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v25",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "砂糖[さとう]",
+   "bn": "চিনি",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v26",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "読[よ]み方[かた]",
+   "bn": "পড়ার নিয়ম",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v27",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "～方[かた]",
+   "bn": "~ করার উপায়",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v28",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "ゆっくり",
+   "bn": "ধীরে ধীরে",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v29",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "すぐ",
+   "bn": "এখনই",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v30",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "また",
+   "bn": "আবার",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v31",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "あとで",
+   "bn": "পরে",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v32",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "もう少[すこ]し",
+   "bn": "আরেকটু",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v33",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "もう～",
+   "bn": "আরও ~",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v34",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "いいですよ",
+   "bn": "ঠিক আছে, অবশ্যই",
+   "pos": "expr"
+  },
+  {
+   "id": "L14v35",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "さあ",
+   "bn": "চলুন / নিন",
+   "pos": "expr"
+  },
+  {
+   "id": "L14v36",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "あれ",
+   "bn": "আরে! (অবাক হয়ে)",
+   "pos": "expr"
+  },
+  {
+   "id": "L14v37",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "信号[しんごう]",
+   "bn": "ট্রাফিক বাতি",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v38",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "まっすぐ",
+   "bn": "সোজা",
+   "pos": "adverb"
+  },
+  {
+   "id": "L14v39",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "お釣[つ]り",
+   "bn": "ফেরত টাকা",
+   "pos": "noun"
+  },
+  {
+   "id": "L14v40",
+   "lesson": 14,
+   "section": "vocab",
+   "skill": [
+    "vocab"
+   ],
+   "mode": "vocab",
+   "jp": "これでお願[ねが]いします",
+   "bn": "এটা দিয়ে নিন (টাকা দিতে)",
+   "pos": "expr"
+  },
+  {
+   "id": "L14g01",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "bunkei",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ちょっと 待[ま]っ ＿ ください。",
+   "bn": "একটু অপেক্ষা করুন।",
+   "options": [
+    "て",
+    "で",
+    "に",
+    "を"
+   ],
+   "answer": "て",
+   "note": "て-রূপ + ください।"
+  },
+  {
+   "id": "L14g02",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "bunkei",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ミナさんは 今[いま] 電話[でんわ]を かけ ＿ います。",
+   "bn": "মিনা এখন ফোন করছেন।",
+   "options": [
+    "て",
+    "で",
+    "に",
+    "を"
+   ],
+   "answer": "て",
+   "note": "চলমান কাজ = ています।"
+  },
+  {
+   "id": "L14g03",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "reibun",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "名前[なまえ]を 書[か]い ＿ ください。",
+   "bn": "নাম লিখুন।",
+   "options": [
+    "て",
+    "で",
+    "って",
+    "んで"
+   ],
+   "answer": "て",
+   "note": "書きます → 書いて।"
+  },
+  {
+   "id": "L14g04",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "reibun",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "本[ほん]を 読[よ]ん ＿ います。",
+   "bn": "বই পড়ছি।",
+   "options": [
+    "で",
+    "て",
+    "って",
+    "いて"
+   ],
+   "answer": "で",
+   "note": "読みます → 読んで।"
+  },
+  {
+   "id": "L14g05",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "荷物[にもつ]を 持[も]ち ＿ か。",
+   "bn": "মালটা ধরব?",
+   "options": [
+    "ましょう",
+    "ください",
+    "ている",
+    "ないで"
+   ],
+   "answer": "ましょう",
+   "note": "সাহায্যের প্রস্তাব = ましょうか।"
+  },
+  {
+   "id": "L14g06",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuB",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "雨[あめ]が 降[ふ]っ ＿ います。",
+   "bn": "বৃষ্টি পড়ছে।",
+   "options": [
+    "て",
+    "で",
+    "に",
+    "た"
+   ],
+   "answer": "て",
+   "note": "降っています।"
+  },
+  {
+   "id": "L14g07",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "信号[しんごう]を 右[みぎ] ＿ 曲[ま]がって ください。",
+   "bn": "সিগন্যাল থেকে ডানে ঘুরুন।",
+   "options": [
+    "へ",
+    "を",
+    "と",
+    "の"
+   ],
+   "answer": "へ",
+   "note": "দিকের পরে へ।"
+  },
+  {
+   "id": "L14g08",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "すみませんが、塩[しお]を ＿ ください。",
+   "bn": "লবণটা এগিয়ে দিন।",
+   "options": [
+    "取[と]って",
+    "取[と]りて",
+    "取[と]んで",
+    "取[と]いて"
+   ],
+   "answer": "取[と]って",
+   "note": "取ります → 取って।"
+  },
+  {
+   "id": "L14g09",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ドアを 開[あ]けます。",
+   "q": "অনুরোধ করুন",
+   "bn": "দরজা খুলি।",
+   "options": [
+    "ドアを 開[あ]けて ください。",
+    "ドアを 開[あ]けって ください。",
+    "ドアを 開[あ]けます ください。",
+    "ドアを 開[あ]いて ください。"
+   ],
+   "answer": "ドアを 開[あ]けて ください。",
+   "note": "২য় গ্রুপ: ます → て।"
+  },
+  {
+   "id": "L14g10",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "急[いそ]ぎます。",
+   "q": "「て」 রূপ কোনটি?",
+   "bn": "তাড়া করি।",
+   "options": [
+    "急[いそ]いで",
+    "急[いそ]いて",
+    "急[いそ]って",
+    "急[いそ]んで"
+   ],
+   "answer": "急[いそ]いで",
+   "note": "ぎます → いで।"
+  },
+  {
+   "id": "L14g11",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuB",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "手伝[てつだ]います。",
+   "q": "সাহায্যের প্রস্তাব করুন",
+   "bn": "সাহায্য করি।",
+   "options": [
+    "手伝[てつだ]いましょうか。",
+    "手伝[てつだ]ってください。",
+    "手伝[てつだ]っていますか。",
+    "手伝[てつだ]いたいですか。"
+   ],
+   "answer": "手伝[てつだ]いましょうか。",
+   "note": "ましょうか = করে দেব?"
+  },
+  {
+   "id": "L14g12",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuB",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "子供[こども]が 寝[ね]ます。",
+   "q": "「এখন ~ছে」 রূপ করুন",
+   "bn": "বাচ্চা ঘুমায়।",
+   "options": [
+    "子供[こども]が 寝[ね]て います。",
+    "子供[こども]が 寝[ね]って います。",
+    "子供[こども]が 寝[ね]ます います。",
+    "子供[こども]が 寝[ね]んで います。"
+   ],
+   "answer": "子供[こども]が 寝[ね]て います。",
+   "note": "ています।"
+  },
+  {
+   "id": "L14g13",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ゆっくり 話[はな]します。",
+   "q": "অনুরোধ করুন",
+   "bn": "ধীরে বলি।",
+   "options": [
+    "ゆっくり 話[はな]して ください。",
+    "ゆっくり 話[はな]って ください。",
+    "ゆっくり 話[はな]いて ください。",
+    "ゆっくり 話[はな]んで ください。"
+   ],
+   "answer": "ゆっくり 話[はな]して ください。",
+   "note": "します-শেষ: して।"
+  },
+  {
+   "id": "L14g14",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "行[い]きます。",
+   "q": "「て」 রূপ কোনটি?",
+   "bn": "যাই।",
+   "options": [
+    "行[い]って",
+    "行[い]いて",
+    "行[い]きて",
+    "行[い]んで"
+   ],
+   "answer": "行[い]って",
+   "note": "ব্যতিক্রম: 行って।"
+  },
+  {
+   "id": "L14g15",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "bunkei",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "エアコンを",
+    "つけて",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "エアコンを つけて くだ さい。",
+   "bn": "এসি চালু করুন।",
+   "note": "て + ください।"
+  },
+  {
+   "id": "L14g16",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "reibun",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "すみません。",
+    "この 漢字[かんじ]の",
+    "読[よ]み方[かた]を",
+    "教[おし]えてください。"
+   ],
+   "jp": "すみません。 この 漢字[かんじ]の 読[よ]み方[かた]を 教[おし]えてください。",
+   "bn": "এই কানজির পড়া বলে দিন।",
+   "note": "ভদ্রতা আগে।"
+  },
+  {
+   "id": "L14g17",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "ミナさんは",
+    "部屋[へや]で",
+    "勉強[べんきょう]して",
+    "います。"
+   ],
+   "jp": "ミナさんは 部屋[へや]で 勉強[べんきょう]して います。",
+   "bn": "মিনা ঘরে পড়ছেন।",
+   "note": "জায়গা で + ています।"
+  },
+  {
+   "id": "L14g18",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "renshuuB",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "もう少[すこ]し",
+    "大[おお]きい",
+    "声[こえ]で",
+    "お願[ねが]いします。"
+   ],
+   "jp": "もう少[すこ]し 大[おお]きい 声[こえ]で お願[ねが]いします。",
+   "bn": "আরেকটু জোরে বলুন।",
+   "note": "বিশেষ্য + でお願いします।"
+  },
+  {
+   "id": "L14g19",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "この",
+    "道[みち]を",
+    "まっすぐ",
+    "行[い]ってください。"
+   ],
+   "jp": "この 道[みち]を まっすぐ 行[い]ってください。",
+   "bn": "এই রাস্তা ধরে সোজা যান।",
+   "note": "道を行きます।"
+  },
+  {
+   "id": "L14g20",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "暑[あつ]いですから、",
+    "窓[まど]を",
+    "開[あ]け",
+    "ましょうか。"
+   ],
+   "jp": "暑[あつ]いですから、 窓[まど]を 開[あ]け ましょうか。",
+   "bn": "গরম, জানালা খুলে দেব?",
+   "note": "কারণ আগে।"
+  },
+  {
+   "id": "L14g21",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "ここに",
+    "住所[じゅうしょ]を",
+    "書[か]って",
+    "ください。"
+   ],
+   "jp": "ここに 住所[じゅうしょ]を 書[か]って ください。",
+   "options": [
+    "ここに",
+    "住所[じゅうしょ]を",
+    "書[か]って",
+    "ください。"
+   ],
+   "answer": "書[か]って",
+   "bn": "এখানে ঠিকানা লিখুন।",
+   "note": "書いて হবে।"
+  },
+  {
+   "id": "L14g22",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "ちょっと",
+    "手伝[てつだ]いて",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "ちょっと 手伝[てつだ]いて くだ さい。",
+   "options": [
+    "ちょっと",
+    "手伝[てつだ]いて",
+    "くだ",
+    "さい。"
+   ],
+   "answer": "手伝[てつだ]いて",
+   "bn": "একটু সাহায্য করুন।",
+   "note": "手伝って হবে।"
+  },
+  {
+   "id": "L14g23",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "今[いま]",
+    "雨[あめ]が",
+    "降[ふ]りて",
+    "います。"
+   ],
+   "jp": "今[いま] 雨[あめ]が 降[ふ]りて います。",
+   "options": [
+    "今[いま]",
+    "雨[あめ]が",
+    "降[ふ]りて",
+    "います。"
+   ],
+   "answer": "降[ふ]りて",
+   "bn": "এখন বৃষ্টি পড়ছে।",
+   "note": "降って হবে।"
+  },
+  {
+   "id": "L14g24",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "タクシーを",
+    "呼[よ]びて",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "タクシーを 呼[よ]びて くだ さい。",
+   "options": [
+    "タクシーを",
+    "呼[よ]びて",
+    "くだ",
+    "さい。"
+   ],
+   "answer": "呼[よ]びて",
+   "bn": "ট্যাক্সি ডাকুন।",
+   "note": "呼んで হবে।"
+  },
+  {
+   "id": "L14g25",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "すぐ",
+    "来[き]って",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "すぐ 来[き]って くだ さい。",
+   "options": [
+    "すぐ",
+    "来[き]って",
+    "くだ",
+    "さい。"
+   ],
+   "answer": "来[き]って",
+   "bn": "এখনই আসুন।",
+   "note": "来て (きて) হবে।"
+  },
+  {
+   "id": "L14g26",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "パスポートを",
+    "見[み]せるて",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "パスポートを 見[み]せるて くだ さい。",
+   "options": [
+    "パスポートを",
+    "見[み]せるて",
+    "くだ",
+    "さい。"
+   ],
+   "answer": "見[み]せるて",
+   "bn": "পাসপোর্ট দেখান।",
+   "note": "見せて হবে।"
+  },
+  {
+   "id": "L14g27",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "kaiwa",
+   "skill": [
+    "reading"
+   ],
+   "jp": "荷物[にもつ]を 持[も]ちましょうか。",
+   "bn": "ধরব?",
+   "options": [
+    "ええ、お願[ねが]いします。",
+    "ええ、持[も]ちましょう。",
+    "いいえ、持[も]ちます。",
+    "はい、持[も]っていました。"
+   ],
+   "answer": "ええ、お願[ねが]いします。",
+   "note": "প্রস্তাব গ্রহণ।"
+  },
+  {
+   "id": "L14g28",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "kaiwa",
+   "skill": [
+    "reading"
+   ],
+   "jp": "電気[でんき]を つけましょうか。",
+   "bn": "বাতি জ্বালাব?",
+   "options": [
+    "いいえ、けっこうです。",
+    "いいえ、お願[ねが]いします。",
+    "はい、つけません。",
+    "はい、電気[でんき]です。"
+   ],
+   "answer": "いいえ、けっこうです。",
+   "note": "না বলতে けっこうです।"
+  },
+  {
+   "id": "L14g29",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "renshuuA",
+   "skill": [
+    "reading"
+   ],
+   "jp": "今[いま] 何[なに]を していますか。",
+   "bn": "এখন কী করছেন?",
+   "options": [
+    "手紙[てがみ]を 書[か]いています。",
+    "手紙[てがみ]を 書[か]きました。",
+    "手紙[てがみ]を 書[か]きたいです。",
+    "はい、しています。"
+   ],
+   "answer": "手紙[てがみ]を 書[か]いています。",
+   "note": "ています দিয়ে উত্তর।"
+  },
+  {
+   "id": "L14g30",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "renshuuB",
+   "skill": [
+    "reading"
+   ],
+   "jp": "すみません、ペンを 貸[か]してください。",
+   "bn": "কলমটা দেবেন?",
+   "options": [
+    "ええ、いいですよ。",
+    "ええ、借[か]りてください。",
+    "いいえ、貸[か]してください。",
+    "どういたしまして。"
+   ],
+   "answer": "ええ、いいですよ。",
+   "note": "রাজি = いいですよ।"
+  },
+  {
+   "id": "L14g31",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "renshuuC",
+   "skill": [
+    "reading"
+   ],
+   "jp": "どちらまで？",
+   "bn": "(ট্যাক্সিতে) কোথায় যাবেন?",
+   "options": [
+    "駅[えき]まで お願[ねが]いします。",
+    "駅[えき]から 来[き]ました。",
+    "駅[えき]は あります。",
+    "駅[えき]で 待[ま]ちます。"
+   ],
+   "answer": "駅[えき]まで お願[ねが]いします。",
+   "note": "গন্তব্য + までお願いします।"
+  },
+  {
+   "id": "L14g32",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "mondai",
+   "skill": [
+    "reading"
+   ],
+   "jp": "タクシーを 呼[よ]びましょうか。",
+   "bn": "ট্যাক্সি ডাকব?",
+   "options": [
+    "ええ、すぐ 呼[よ]んでください。",
+    "ええ、呼[よ]びたくないです。",
+    "いいえ、呼[よ]んでください。",
+    "はい、タクシーでした。"
+   ],
+   "answer": "ええ、すぐ 呼[よ]んでください。",
+   "note": "হ্যাঁ হলে অনুরোধ।"
+  },
+  {
+   "id": "L14g33",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "bunkei",
+   "skill": [
+    "reading"
+   ],
+   "jp": "ミナさんは どこですか。",
+   "bn": "মিনা কোথায়?",
+   "options": [
+    "ロビーで 電話[でんわ]を かけています。",
+    "ロビーで 電話[でんわ]を かけてください。",
+    "電話[でんわ]を かけましょうか。",
+    "ロビーは 1階[かい]を しています。"
+   ],
+   "answer": "ロビーで 電話[でんわ]を かけています。",
+   "note": "অবস্থান + কাজ।"
+  },
+  {
+   "id": "L14g34",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "reibun",
+   "skill": [
+    "reading"
+   ],
+   "jp": "これで お願[ねが]いします。",
+   "bn": "(দোকানে টাকা দিয়ে)",
+   "options": [
+    "はい、80円[えん]の お釣[つ]りです。",
+    "はい、お願[ねが]いしてください。",
+    "いいえ、これです。",
+    "お帰[かえ]りなさい。"
+   ],
+   "answer": "はい、80円[えん]の お釣[つ]りです。",
+   "note": "বিক্রেতা ফেরত দেন।"
+  },
+  {
+   "id": "L14g35",
+   "lesson": 14,
+   "mode": "mini_read",
+   "section": "mondai",
+   "skill": [
+    "reading"
+   ],
+   "jp": "今[いま] 雨[あめ]が 降[ふ]っています。すみませんが、傘[かさ]を 貸[か]してください。",
+   "bn": "এখন বৃষ্টি হচ্ছে। ছাতাটা ধার দিন।",
+   "q": "এখন কী হচ্ছে?",
+   "options": [
+    "বৃষ্টি",
+    "তুষার",
+    "রোদ",
+    "ঝড়"
+   ],
+   "answer": "বৃষ্টি",
+   "note": "雨が降っています。"
+  },
+  {
+   "id": "L14g36",
+   "lesson": 14,
+   "mode": "mini_read",
+   "section": "mondai",
+   "skill": [
+    "reading"
+   ],
+   "jp": "今[いま] 雨[あめ]が 降[ふ]っています。すみませんが、傘[かさ]を 貸[か]してください。",
+   "bn": "এখন বৃষ্টি হচ্ছে। ছাতাটা ধার দিন।",
+   "q": "লেখক কী চাইছেন?",
+   "options": [
+    "ছাতা",
+    "ট্যাক্সি",
+    "টাকা",
+    "কলম"
+   ],
+   "answer": "ছাতা",
+   "note": "傘を貸してください。"
+  },
+  {
+   "id": "L14g37",
+   "lesson": 14,
+   "mode": "mini_read",
+   "section": "mondai",
+   "skill": [
+    "reading"
+   ],
+   "jp": "まず、ここに 名前[なまえ]と 住所[じゅうしょ]を 書[か]いてください。それから、パスポートを 見[み]せてください。",
+   "bn": "প্রথমে নাম ও ঠিকানা লিখুন। তারপর পাসপোর্ট দেখান।",
+   "q": "প্রথমে কী করতে হবে?",
+   "options": [
+    "নাম-ঠিকানা লেখা",
+    "পাসপোর্ট দেখানো",
+    "টাকা দেওয়া",
+    "অপেক্ষা করা"
+   ],
+   "answer": "নাম-ঠিকানা লেখা",
+   "note": "まず名前と住所。"
+  },
+  {
+   "id": "L14g38",
+   "lesson": 14,
+   "mode": "mini_read",
+   "section": "mondai",
+   "skill": [
+    "reading"
+   ],
+   "jp": "まず、ここに 名前[なまえ]と 住所[じゅうしょ]を 書[か]いてください。それから、パスポートを 見[み]せてください。",
+   "bn": "প্রথমে নাম ও ঠিকানা লিখুন। তারপর পাসপোর্ট দেখান।",
+   "q": "তারপর?",
+   "options": [
+    "পাসপোর্ট দেখানো",
+    "ছবি তোলা",
+    "সই করা",
+    "বসা"
+   ],
+   "answer": "পাসপোর্ট দেখানো",
+   "note": "パスポートを見せて。"
+  },
+  {
+   "id": "L14g39",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "bunkei",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ここに 座[すわ]っ ＿ ください。",
+   "bn": "এখানে বসুন।",
+   "options": [
+    "て",
+    "で",
+    "に",
+    "を"
+   ],
+   "answer": "て",
+   "note": "て + ください।"
+  },
+  {
+   "id": "L14g40",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "ミナさんは 友達[ともだち]と 話[はな]し ＿ います。",
+   "bn": "মিনা বন্ধুর সাথে কথা বলছেন।",
+   "options": [
+    "て",
+    "で",
+    "って",
+    "んで"
+   ],
+   "answer": "て",
+   "note": "話して।"
+  },
+  {
+   "id": "L14g41",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuB",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "車[くるま]を あそこ ＿ 止[と]めて ください。",
+   "bn": "গাড়ি ঐখানে রাখুন।",
+   "options": [
+    "に",
+    "を",
+    "と",
+    "の"
+   ],
+   "answer": "に",
+   "note": "রাখার জায়গা に।"
+  },
+  {
+   "id": "L14g42",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "この 道[みち] ＿ まっすぐ 行[い]って ください。",
+   "bn": "এই রাস্তা ধরে সোজা যান।",
+   "options": [
+    "を",
+    "に",
+    "と",
+    "の"
+   ],
+   "answer": "を",
+   "note": "রাস্তা を।"
+  },
+  {
+   "id": "L14g43",
+   "lesson": 14,
+   "mode": "particle_cloze",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "すみません、＿ 一度[いちど] お願[ねが]いします。",
+   "bn": "আরেকবার বলুন।",
+   "options": [
+    "もう",
+    "まだ",
+    "すぐ",
+    "また"
+   ],
+   "answer": "もう",
+   "note": "もう一度 = আরেকবার।"
+  },
+  {
+   "id": "L14g44",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "窓[まど]を 閉[し]めます。",
+   "q": "অনুরোধ করুন",
+   "bn": "জানালা বন্ধ করি।",
+   "options": [
+    "窓[まど]を 閉[し]めて ください。",
+    "窓[まど]を 閉[し]めって ください。",
+    "窓[まど]を 閉[し]まって ください。",
+    "窓[まど]を 閉[し]んで ください。"
+   ],
+   "answer": "窓[まど]を 閉[し]めて ください。",
+   "note": "閉めて।"
+  },
+  {
+   "id": "L14g45",
+   "lesson": 14,
+   "mode": "form_transform",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "jp": "待[ま]ちます。",
+   "q": "「て」 রূপ কোনটি?",
+   "bn": "অপেক্ষা করি।",
+   "options": [
+    "待[ま]って",
+    "待[ま]ちて",
+    "待[ま]んで",
+    "待[ま]いて"
+   ],
+   "answer": "待[ま]って",
+   "note": "ちます → って।"
+  },
+  {
+   "id": "L14g46",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "bunkei",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "電気[でんき]を",
+    "消[け]して",
+    "くだ",
+    "さい。"
+   ],
+   "jp": "電気[でんき]を 消[け]して くだ さい。",
+   "bn": "বাতি নেভান।",
+   "note": "消して।"
+  },
+  {
+   "id": "L14g47",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "renshuuA",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "子供[こども]たちは",
+    "庭[にわ]で",
+    "遊[あそ]んで",
+    "います。"
+   ],
+   "jp": "子供[こども]たちは 庭[にわ]で 遊[あそ]んで います。",
+   "bn": "বাচ্চারা উঠানে খেলছে।",
+   "note": "遊んで います।"
+  },
+  {
+   "id": "L14g48",
+   "lesson": 14,
+   "mode": "word_order",
+   "section": "renshuuC",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "あとで",
+    "電話[でんわ]を",
+    "かけて",
+    "ください。"
+   ],
+   "jp": "あとで 電話[でんわ]を かけて ください。",
+   "bn": "পরে ফোন করুন।",
+   "note": "あとで আগে।"
+  },
+  {
+   "id": "L14g49",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "この",
+    "資料[しりょう]を",
+    "コピーしって",
+    "ください。"
+   ],
+   "jp": "この 資料[しりょう]を コピーしって ください。",
+   "options": [
+    "この",
+    "資料[しりょう]を",
+    "コピーしって",
+    "ください。"
+   ],
+   "answer": "コピーしって",
+   "bn": "কপি করে দিন।",
+   "note": "コピーして হবে।"
+  },
+  {
+   "id": "L14g50",
+   "lesson": 14,
+   "mode": "error_spot",
+   "section": "mondai",
+   "skill": [
+    "grammar"
+   ],
+   "parts": [
+    "地図[ちず]を",
+    "かいて",
+    "います",
+    "ください。"
+   ],
+   "jp": "地図[ちず]を かいて います ください。",
+   "options": [
+    "地図[ちず]を",
+    "かいて",
+    "います",
+    "ください。"
+   ],
+   "answer": "います",
+   "bn": "মানচিত্র এঁকে দিন।",
+   "note": "かいてください হবে।"
+  },
+  {
+   "id": "L14g51",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "bunkei",
+   "skill": [
+    "reading"
+   ],
+   "jp": "コピーしましょうか。",
+   "bn": "কপি করে দেব?",
+   "options": [
+    "ええ、お願[ねが]いします。",
+    "ええ、コピーでした。",
+    "いいえ、コピーします。",
+    "はい、しています。"
+   ],
+   "answer": "ええ、お願[ねが]いします。",
+   "note": "প্রস্তাব গ্রহণ।"
+  },
+  {
+   "id": "L14g52",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "reibun",
+   "skill": [
+    "reading"
+   ],
+   "jp": "もう少[すこ]し ゆっくり 話[はな]してください。",
+   "bn": "ধীরে বলতে অনুরোধ",
+   "options": [
+    "はい、わかりました。",
+    "いいえ、話[はな]しました。",
+    "はい、ゆっくりでした。",
+    "どうも ごちそうさま。"
+   ],
+   "answer": "はい、わかりました。",
+   "note": "রাজি।"
+  },
+  {
+   "id": "L14g53",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "renshuuB",
+   "skill": [
+    "reading"
+   ],
+   "jp": "雨[あめ]が 降[ふ]っていますか。",
+   "bn": "বৃষ্টি হচ্ছে?",
+   "options": [
+    "いいえ、降[ふ]っていません。",
+    "いいえ、降[ふ]ってください。",
+    "はい、降[ふ]りたいです。",
+    "はい、雨[あめ]へ。"
+   ],
+   "answer": "いいえ、降[ふ]っていません。",
+   "note": "ていません।"
+  },
+  {
+   "id": "L14g54",
+   "lesson": 14,
+   "mode": "reply_match",
+   "section": "renshuuC",
+   "skill": [
+    "reading"
+   ],
+   "jp": "あの 信号[しんごう]を どちらへ 曲[ま]がりますか。",
+   "bn": "কোনদিকে ঘুরব?",
+   "options": [
+    "左[ひだり]へ 曲[ま]がって ください。",
+    "左[ひだり]を 曲[ま]がりました。",
+    "まっすぐ 曲[ま]がりません でした。",
+    "信号[しんごう]です。"
+   ],
+   "answer": "左[ひだり]へ 曲[ま]がって ください。",
+   "note": "দিক + へ।"
+  }
+ ]
+}
