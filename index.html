@@ -9,26 +9,44 @@
 <!--PWA--><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><!--/PWA-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
-:root{--ink:#111;--bg:#FFFDF7;--q:30px;color-scheme:light}
+:root{--ink:#111;--bg:#FFFDF7;--q:30px;color-scheme:light;
+ --card:#fff;--panel:#fff;--line:#111;--bd:2px;--sh:3px 3px 0 #111;--shp:1px 1px 0 #111;--press:translate(2px,2px);--r:10px;--br:10px;
+ --main:#FFD43B;--mainfg:#111;--alt:#FF922B;--two:#63E6BE;--sel:#FFD43B;--on:#FFE066;--ok:#69DB7C;--bad:#FF8787;--done:#D3F9D8;--focus:#1c7ed6}
+/* থিম: শুধু ভ্যারিয়েবল */
+:root[data-theme=pill]{--ink:#2E2A4A;--bg:#F5F1FF;--card:#fff;--panel:#FFF1F6;--line:#8E82C4;--sh:0 5px 0 #C9BFEA;--shp:0 1px 0 #C9BFEA;--press:translateY(4px);--r:22px;--br:999px;
+ --main:#FFC8DD;--mainfg:#2E2A4A;--alt:#FFD6A5;--two:#BDE0FE;--sel:#FDE68A;--on:#FDE68A;--ok:#B7EFC5;--bad:#FFB3B3;--done:#DCFCE7;--focus:#6D5BD0}
+:root[data-theme=washi]{--ink:#2B2B2B;--bg:#FAF7F2;--card:#FFFEFB;--panel:#FFFEFB;--line:#BDB2A0;--bd:1px;--sh:0 1px 3px #0000001a;--shp:none;--press:translateY(1px);--r:6px;--br:6px;
+ --main:#B91C1C;--mainfg:#fff;--alt:#2B2B2B;--two:#EFE8DB;--sel:#EFE3C2;--on:#EFE3C2;--ok:#CFE3C4;--bad:#F6CACA;--done:#E4EEDD;--focus:#B91C1C}
+:root[data-theme=green]{--ink:#3C3C3C;--bg:#fff;--card:#fff;--panel:#fff;--line:#D6D6D6;--sh:0 4px 0 #D6D6D6;--shp:0 0 0 #D6D6D6;--press:translateY(4px);--r:16px;--br:14px;
+ --main:#58CC02;--mainfg:#102A00;--alt:#1CB0F6;--two:#1CB0F6;--sel:#DDF4FF;--on:#DDF4FF;--ok:#D7FFB8;--bad:#FFDFE0;--done:#D7FFB8;--focus:#1CB0F6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Hind Siliguri',sans-serif}
 #app{max-width:560px;margin:auto;padding:12px 14px 40px}
 .ja{font-family:'Noto Sans JP',sans-serif;line-height:1.6}
-.card,button,textarea{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
-.card{padding:12px;margin:0 0 14px}
+.card,button,textarea,select{border:var(--bd) solid var(--line);box-shadow:var(--sh);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.card{padding:12px;margin:0 0 14px;background:var(--panel)}
+button,select{border-radius:var(--br)}
 button{font:600 17px/1.4 'Hind Siliguri','Noto Sans JP',sans-serif;padding:8px 14px;min-height:44px;cursor:pointer}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}
-.main{background:#FFD43B;width:100%;min-height:54px;margin:0 0 12px;font-size:19px}
-.alt{background:#FF922B}
+button:active{transform:var(--press);box-shadow:var(--shp)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.main{background:var(--main);color:var(--mainfg);width:100%;min-height:54px;margin:0 0 12px;font-size:19px}
+.alt{background:var(--alt)}
+:root[data-theme=washi] .alt{color:#fff}
+:root[data-theme=washi] h1{border-left:4px solid #B91C1C;padding-left:8px}
+:root[data-theme=green] .main{--sh:0 4px 0 #46A302;--shp:none}
+:root[data-theme=green] .alt,:root[data-theme=green] .two>button{--sh:0 4px 0 #1484BA;--shp:none;border-color:#1CB0F6;color:#00263A}
+:root[data-theme=green] .opt.ok{border-color:#58A700}:root[data-theme=green] .opt.bad{border-color:#EA2B2B}
+select{font:600 14px 'Hind Siliguri',sans-serif;padding:4px 8px;min-height:36px;max-width:46vw}
+.top.hd h1{flex:1}
 .row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 12px;align-items:center}
 .chip{min-height:38px;padding:4px 12px;font-size:15px}
-.chip[aria-pressed=false]{background:#fff!important;box-shadow:none;border-style:dashed}
-.chip[aria-pressed=true]{background:#FFE066}
+.chip[aria-pressed=false]{background:var(--card)!important;box-shadow:none;border-style:dashed}
+.chip[aria-pressed=true]{background:var(--on)}
 h1{font-size:23px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 8px}
 small,.note{font-size:15px}
-.bar{height:14px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#fff;flex:1;min-width:80px}
-.bar i{display:block;height:100%;background:#69DB7C}
+.bar{height:14px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);flex:1;min-width:80px}
+.bar i{display:block;height:100%;background:var(--ok)}
+:root[data-theme=green] .bar i{background:#58CC02}
 .q{height:36vh;min-height:220px;overflow:auto;display:flex;flex-direction:column;text-align:center;gap:6px}
 .q>div:first-child{margin-top:auto}.q>div:last-child{margin-bottom:auto}
 .big{font-size:var(--q)}
@@ -36,28 +54,29 @@ small,.note{font-size:15px}
 rt{font-size:.5em}
 .opt{display:flex;width:100%;min-height:54px;margin:0 0 11px;align-items:center;gap:10px;text-align:left;font-size:18px}
 .opt .n{font-size:13px;border:1.5px solid var(--ink);border-radius:5px;padding:0 6px}
-.ok{background:#69DB7C!important}.bad{background:#FF8787!important}
+.ok{background:var(--ok)!important}.bad{background:var(--bad)!important}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.grid button{min-height:58px}.sel{background:#FFD43B}
+.grid button{min-height:58px}.sel{background:var(--sel)}
 .tiles{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 14px;min-height:48px}
 .tiles button{font-size:20px}
 .slot{border-bottom:3px solid var(--ink);padding:0 0 8px}
-table{width:100%;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid #111;vertical-align:middle}
+table{width:100%;border-collapse:collapse}td{padding:7px 3px;border-bottom:1px solid var(--line);vertical-align:middle}
 textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
 [hidden]{display:none!important}
 .lg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:6px}
 .lg .chip{padding-inline:5px;font-size:14px}.lg small{font-size:12px}.lg .bar{display:none}
 .lg .row{flex-wrap:nowrap;gap:6px}.lg .bar{min-width:0;height:10px}
 @media(max-width:600px){.lg .row{flex-direction:column;gap:2px}}
-.two>button{flex:1;min-height:52px;background:#63E6BE}
+.two>button{flex:1;min-height:52px;background:var(--two)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 12px}
+.deckcard,.step{border-radius:var(--r)}
 .deckcard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px}
 .deckcard b{font-size:19px}.deckcard small{font-weight:400;line-height:1.35}
 .deck .top h1{flex:1;margin:0;font-size:20px}
 .cards.path,.cards.levels{grid-template-columns:1fr}
 .step{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px}
 .step>span:last-child{display:flex;flex-direction:column}.step small{font-weight:400;line-height:1.35}
-.step .no{font-size:19px;min-width:28px}.step.done{background:#D3F9D8}.step.now{background:#FFE066}
+.step .no{font-size:19px;min-width:28px}.step.done{background:var(--done)}.step.now{background:var(--on)}
 .keys{display:none}@media(hover:hover) and (min-width:700px){.keys{display:block}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ডেস্কটপ: এক পর্দায় সব, পেজ স্ক্রল নেই */
@@ -105,7 +124,7 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
  .words>.card{grid-column:1/-1;height:100%;min-height:0;overflow:auto;padding:8px 12px}
  .words table,.words tbody{display:block;height:100%}
  .words tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);column-gap:18px}
- .words tr{display:flex;align-items:center;gap:6px;border-bottom:1px solid #111;min-height:0;font-size:clamp(12px,1.85vh,16px);line-height:1.25}
+ .words tr{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:0;font-size:clamp(12px,1.85vh,16px);line-height:1.25}
  .words td{border:0;padding:0}.words td:first-child{width:52%;overflow-wrap:anywhere}.words td:nth-child(2){flex:1;font-size:.9em;line-height:1.15}
  .words td small{display:block;font-size:.72em;line-height:1}.words rt{line-height:1}.words td br{display:none}
  #app.words .sp{min-height:0;padding:1px 6px;box-shadow:none}
@@ -120,7 +139,7 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
  #ans{gap:1vh}#ans .opt{min-height:40px;font-size:1.05em;padding-block:4px}
  #after .card{padding:6px 12px}#after .note{font-size:14px}#after{gap:1vh}
  .home>.card{padding:6px 12px}.home .main{min-height:40px}.home h1{font-size:19px}.home h2{margin-bottom:2px;font-size:15px}
- .home .lessons .row{margin-top:0!important}.home button{min-height:32px}.home .two>button{min-height:36px}
+ .home .lessons .row{margin-top:0!important}.home button{min-height:32px}.home select{min-height:26px;padding:0 6px;font-size:13px}.home h1{line-height:1.2}#app.home{row-gap:.8vh}.home .two>button{min-height:36px}
 }
 @media(min-width:1500px) and (min-height:500px){.words tbody{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
@@ -258,11 +277,13 @@ function on(sel,fn){app.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b.data
 
 /* home */
 let msg='';
+const THEMES={classic:['ক্লাসিক','#FFD43B'],pill:['নরম পিল','#F5F1FF'],washi:['ওয়াশি','#FAF7F2'],green:['সবুজ-নীল','#58CC02']};
 function home(){
   app.className='home';
   const s=S.set, basket=CARDS.filter(c=>s.lessons.includes(c.lesson)&&S.prog[c.key]?.basket), due=basket.filter(c=>S.prog[c.key].due<=day()).length, n=pool().length;
   const chip=(k,v,label,on,color)=>`<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${on&&color?`style="background:${color}"`:''}>${label}</button>`;
-  app.innerHTML=`<h1>নিহোংগো টেস্ট</h1>
+  const th=THEMES[s.theme]?s.theme:'classic';document.documentElement.dataset.theme=th;$('meta[name=theme-color]')?.setAttribute('content',THEMES[th][1]);
+  app.innerHTML=`<div class="row top hd"><h1>নিহোংগো টেস্ট</h1><select id="theme" aria-label="থিম">${Object.entries(THEMES).map(([k,v])=>`<option value="${k}"${k===th?' selected':''}>🎨 ${v[0]}</option>`).join('')}</select></div>
   <div class="card"><b>আজ ${bnN(S.pts[day()]||0)}</b> পয়েন্ট · মোট ${bnN(total())}</div>
   <div class="card lessons"><h2>লেসন <small>(পাশে দখল %)</small></h2><div class="lg">${LS.map(l=>`<div class="row">${chip('lesson',l,'L'+l+(S.tests[l]>=90?'✓':''),s.lessons.includes(l))}<div class="bar"><i style="width:${mastery(l)}%"></i></div><small>${bnN(mastery(l))}%</small></div>`).join('')}</div></div>
   <div class="row two">${nextStep()<0?'':`<button id="nextstep">▶ পরের ধাপ: ${stepName(PATH[nextStep()])}</button>`}<button id="path">🗺 শেখার পথ</button></div>
@@ -291,6 +312,7 @@ function home(){
     const list=shuffle([...part(['grammar'],12),...part(['reading','listening'],6),...part(['vocab','kanji'],12)]);
     start(list,l)};
   $('#path').onclick=()=>go('deck',path);
+  $('#theme').onchange=e=>{S.set.theme=e.target.value;save();home()};
   if($('#nextstep'))$('#nextstep').onclick=()=>{const s=PATH[nextStep()];if(typeof s==='number'){S.set.lessons=[s];S.set.skill='all';S.set.source='mix';save();start(buildSession(),false)}else go('deck',()=>levels(s))};
   $('#words').onclick=()=>go('words',()=>words(s.lessons[0]));
   $('#exp').onclick=exportData;
@@ -746,7 +768,7 @@ function drillShow(){
   G.q=q;q.opts=q.fixed?q.opts:shuffle(q.opts);q.done=false;
   const name=TOPICS[G.d][0]+' · স্তর '+bnN(G.id+1);
   app.innerHTML=`<div class="row top"><button id="hm" aria-label="ফিরে যান">←</button><div class="bar"><i style="width:${G.i*10}%"></i></div><small>${bnN(G.i+1)}/১০</small><button id="mute">${S.set.audio?'🔊':'🔇'}</button></div>
-  <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:#FFE066">${name}</small><b>${q.title}</b></div>
+  <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:var(--on)">${name}</small><b>${q.title}</b></div>
   <div class="card q" id="q">${q.q}</div>
   <div class="row tools">${q.speech||q.after?'<button class="chip" id="again">🔊 শুনুন</button>':''}</div>
   <div class="side"><div id="ans">${q.opts.map((o,i)=>`<button class="opt ja" data-v="${i}"><span class="n">${i+1}</span><span${q.kana?' style="font-size:1.5em"':''}>${esc(o)}</span></button>`).join('')}</div><div id="after"></div></div>`;
