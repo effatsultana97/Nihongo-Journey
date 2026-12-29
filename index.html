@@ -9,7 +9,7 @@
 <!--PWA--><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><!--/PWA-->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
 <style>
-:root{--ink:#111;--bg:#FFFDF7;--q:30px;color-scheme:light;
+:root{--z:1.1;--ink:#111;--bg:#FFFDF7;--q:30px;color-scheme:light;
  --card:#fff;--panel:#fff;--line:#111;--bd:2px;--sh:3px 3px 0 #111;--shp:1px 1px 0 #111;--press:translate(2px,2px);--r:10px;--br:10px;
  --main:#FFD43B;--mainfg:#111;--alt:#FF922B;--two:#63E6BE;--sel:#FFD43B;--on:#FFE066;--ok:#69DB7C;--bad:#FF8787;--done:#D3F9D8;--focus:#1c7ed6}
 /* থিম: শুধু ভ্যারিয়েবল */
@@ -44,6 +44,9 @@ select{font:600 14px 'Hind Siliguri',sans-serif;padding:4px 8px;min-height:36px;
 .chip[aria-pressed=true]{background:var(--on)}
 h1{font-size:23px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 8px}
 small,.note{font-size:15px}
+.how{font-size:15px;line-height:1.4;margin:-4px 0 10px}
+rt{font-size:.6em!important}
+@media(max-width:899px),(max-height:499px){#app{zoom:var(--z)}}
 .bar{height:14px;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);flex:1;min-width:80px}
 .bar i{display:block;height:100%;background:var(--ok)}
 :root[data-theme=green] .bar i{background:#58CC02}
@@ -78,6 +81,13 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
 .step>span:last-child{display:flex;flex-direction:column}.step small{font-weight:400;line-height:1.35}
 .step .no{font-size:19px;min-width:28px}.step.done{background:var(--done)}.step.now{background:var(--on)}
 .keys{display:none}@media(hover:hover) and (min-width:700px){.keys{display:block}}
+/* লেখার পাতা */
+#kg{width:min(560px,94vw);max-height:90vh;overflow:auto;border:var(--bd) solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);padding:14px}
+#kg::backdrop{background:#0008}#kg td{width:50%}
+#wi{display:block;width:100%;font:600 20px/1.4 'Hind Siliguri',sans-serif;padding:10px 12px;margin:0 0 10px;border:var(--bd) solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink)}
+.wq{text-align:center}.wp{font-size:26px;text-align:center;min-height:62px;overflow-wrap:anywhere}
+.wp .g{color:#1a7f37}.wp .r{color:#c92a2a;text-decoration:underline}
+@media(min-width:900px) and (min-height:500px){#app.write{display:block;max-width:900px;overflow:auto}#app.write{padding-top:4vh}#app.write>*{margin-bottom:2.4vh!important}#app.write>.card{padding:18px 20px}#app #app.write .row,#app.write .card>.row{margin-bottom:16px!important;gap:12px}#app.write>.top{gap:14px}#app.write .cards{gap:16px}#app.write .step{padding:14px 16px}.write .wp{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ডেস্কটপ: এক পর্দায় সব, পেজ স্ক্রল নেই */
 .x{display:none}
@@ -107,18 +117,21 @@ textarea{width:100%;height:90px;margin:0 0 10px;font-size:12px}
  #io textarea{height:30vh}
  .x{display:inline-block}
  /* কুইজ */
- #app.quiz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+ #app.quiz{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto}
  .quiz>.top,.quiz>.head{grid-column:1/-1}
- .quiz>.q{grid-column:1;grid-row:3;height:auto;min-height:0;padding:3vh 2vw}
- .quiz>.tools{grid-column:1;grid-row:4}
- .quiz>.side{grid-column:2;grid-row:3/span 2;display:flex;flex-direction:column;gap:1.5vh;min-height:0;overflow:auto;padding:0 5px 5px 0}
+ .quiz>.q{grid-column:1;grid-row:4;height:auto;min-height:0;padding:3vh 2vw}
+ .quiz>.tools{grid-column:1;grid-row:5}
+ .quiz>.side{grid-column:2;grid-row:4/span 2;display:flex;flex-direction:column;gap:1.5vh;min-height:0;overflow:auto;padding:0 5px 5px 0}
  #ans{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:1.6vh}
  #ans .opt{min-height:clamp(46px,9vh,84px);font-size:1.15em;padding-inline:20px}
  #ans .grid button{min-height:clamp(52px,11vh,96px)}
  #after{display:flex;flex-direction:column;gap:1.2vh}
- #app #after .main{min-height:clamp(40px,6.5vh,54px)}
+ #app #after .main{min-height:clamp(40px,6.5vh,54px);position:sticky;bottom:0;flex:none}
  .big{font-size:calc(var(--q)*1.45)}
  .mid{font-size:var(--q)}
+ .quiz>.q .big{font-size:calc(var(--q)*1.3*var(--z))}.quiz>.q .mid{font-size:calc(var(--q)*.9*var(--z))}
+ .how{margin:0}.quiz>.head{flex-wrap:wrap}.quiz>.how{grid-column:1/-1}
+ #ans .opt{font-size:calc(1.05em*var(--z))!important}
  /* শব্দ তালিকা */
  #app.words{grid-template-columns:auto 1fr auto;grid-template-rows:auto minmax(0,1fr);align-items:center}
  .words>.card{grid-column:1/-1;height:100%;min-height:0;overflow:auto;padding:8px 12px}
@@ -154,7 +167,7 @@ const $=s=>document.querySelector(s), app=$('#app');
 const KEY='nihongo-v1', ART=!!window.ART;
 const bnN=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const SKILLS={vocab:['ভোক্যাব','#74C0FC'],reading:['রিডিং','#63E6BE'],kanji:['কানজি','#FFE066'],grammar:['গ্রামার','#D0BFFF'],listening:['লিসেনিং','#FFC078']};
-const SECTIONS={vocab:'শব্দ',bunkei:'文型',reibun:'例文',kaiwa:'会話',renshuuA:'練習A',renshuuB:'練習B',renshuuC:'練習C',mondai:'問題'};
+const SECTIONS={vocab:'শব্দ',bunkei:'বাক্যগঠন',reibun:'উদাহরণ',kaiwa:'কথোপকথন',renshuuA:'অনুশীলন A',renshuuB:'অনুশীলন B',renshuuC:'অনুশীলন C',mondai:'প্রশ্নমালা'};
 
 let S={prog:{},pts:{},tests:{},set:{lessons:[1],skill:'all',sections:Object.keys(SECTIONS),source:'mix',audio:true,auto:true,font:30,romaji:false}};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o)S={...S,...o,set:{...S.set,...o.set}}}catch(e){}
@@ -164,7 +177,11 @@ const day=(add=0)=>{const d=new Date();d.setDate(d.getDate()+add);return d.getFu
 /* text helpers */
 const RB=/([一-龯々]+)\[([^\]]*)\]/g;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const ruby=(s,f)=>f?esc(s).replace(RB,'<ruby>$1<rt>$2</rt></ruby>'):esc(s).replace(RB,'$1');
+const RT='<ruby>$1<rt>$2</rt></ruby>';
+const kmode=()=>S.set.kanji||'both';
+/* কানজি: both = পড়াসহ, kana = শুধু কানা, kanji = শুধু কানজি (ফুরিগানা বোতামে পড়া) */
+const ruby=(s,f)=>esc(s).replace(RB,kmode()==='kana'?'$2':f||kmode()==='both'?RT:'$1');
+const bare=s=>esc(s).replace(RB,'$1');
 const kana=s=>s.replace(RB,'$2'), plain=s=>s.replace(RB,'$1');
 const K='あa いi うu えe おo かka きki くku けke こko がga ぎgi ぐgu げge ごgo さsa しshi すsu せse そso ざza じji ずzu ぜze ぞzo たta ちchi つtsu てte とto だda ぢji づzu でde どdo なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn'.split(' ').reduce((m,x)=>(m[x[0]]=x.slice(1),m),{});
 function romaji(s){
@@ -213,6 +230,7 @@ function makeCards(){
       if(!it.jp.startsWith('～')&&/\[/.test(it.jp))add('read',it.id+'_read','kanji',false);
     }else{
       const skill=it.skill[0], m=it.mode;
+      if(m==='error_spot')return; // ভুল ধরা: বোঝা কঠিন, তাই বাদ
       add(m,it.id,skill,m==='particle_cloze'||m==='reply_match');
       if(m==='reply_match')add('listen_reply',it.id+'_listen','listening',false);
     }
@@ -287,13 +305,14 @@ function home(){
   <div class="card"><b>আজ ${bnN(S.pts[day()]||0)}</b> পয়েন্ট · মোট ${bnN(total())}</div>
   <div class="card lessons"><h2>লেসন <small>(পাশে দখল %)</small></h2><div class="lg">${LS.map(l=>`<div class="row">${chip('lesson',l,'L'+l+(S.tests[l]>=90?'✓':''),s.lessons.includes(l))}<div class="bar"><i style="width:${mastery(l)}%"></i></div><small>${bnN(mastery(l))}%</small></div>`).join('')}</div></div>
   <div class="row two">${nextStep()<0?'':`<button id="nextstep">▶ পরের ধাপ: ${stepName(PATH[nextStep()])}</button>`}<button id="path">🗺 শেখার পথ</button></div>
-  <div class="card opts"><h2>স্কিল</h2><div class="row">${chip('skill','all','সব মিক্সড',s.skill==='all')}${Object.entries(SKILLS).map(([k,[t,c]])=>chip('skill',k,t,s.skill===k,c)).join('')}</div>
+  <div class="card opts"><h2>দেখা</h2><div class="row"><select id="kmode" aria-label="কানজি">${Object.entries(KMODES).map(([k,v])=>`<option value="${k}"${k===kmode()?' selected':''}>${v}</option>`).join('')}</select><select id="size" aria-label="ফন্টের মাপ">${SIZES.map(([t],i)=>`<option value="${i}"${i===sizeIx()?' selected':''}>ফন্ট: ${t}</option>`).join('')}</select></div>
+  <h2>স্কিল</h2><div class="row">${chip('skill','all','সব মিক্সড',s.skill==='all')}${Object.entries(SKILLS).map(([k,[t,c]])=>chip('skill',k,t,s.skill===k,c)).join('')}</div>
   <h2>অংশ</h2><div class="row">${Object.entries(SECTIONS).map(([k,t])=>chip('section',k,t,s.sections.includes(k))).join('')}</div>
   <h2>উৎস</h2><div class="row">${chip('source','mix','নতুন ও মিশ্র',s.source==='mix')}${chip('source','basket',`ভুল ঝুড়ি ${bnN(basket.length)} (আজকের ${bnN(due)})`,s.source==='basket')}</div>
   <div class="row">${chip('audio',1,s.audio?'🔊 অডিও চালু':'🔇 অডিও বন্ধ',s.audio)}${chip('auto',1,'নিজে থেকে পরেরটা',s.auto)}${chip('romaji',1,'রোমাজি চিপ',s.romaji)}</div></div>
   <button class="main" id="start" ${n?'':'disabled'}>${n?'শুরু করো':'এই বাছাইয়ে কোনো প্রশ্ন নেই'}</button>
   <button class="main alt" id="test">ফাইনাল টেস্ট (একটি লেসন, ৯০%-এ পাস)</button>
-  <div class="row"><button id="words">📖 শব্দ তালিকা</button><button id="exp">⬆ এক্সপোর্ট</button><button id="imp">⬇ ইমপোর্ট</button></div>
+  <div class="row"><button id="write">✍ লেখার চর্চা</button><button id="words">📖 শব্দ তালিকা</button><button id="exp">⬆ এক্সপোর্ট</button><button id="imp">⬇ ইমপোর্ট</button></div>
   <div id="io"></div><p class="note">${msg}</p>
   <p class="keys note">কিবোর্ড: 1–4 উত্তর · Space/Enter পরের প্রশ্ন · R হিন্ট · A অডিও আবার</p>`;
   msg='';
@@ -312,9 +331,13 @@ function home(){
     const list=shuffle([...part(['grammar'],12),...part(['reading','listening'],6),...part(['vocab','kanji'],12)]);
     start(list,l)};
   $('#path').onclick=()=>go('deck',path);
+  applySize();
+  $('#kmode').onchange=e=>{S.set.kanji=e.target.value;save()};
+  $('#size').onchange=e=>{S.set.size=+e.target.value;save();applySize()};
   $('#theme').onchange=e=>{S.set.theme=e.target.value;save();home()};
   if($('#nextstep'))$('#nextstep').onclick=()=>{const s=PATH[nextStep()];if(typeof s==='number'){S.set.lessons=[s];S.set.skill='all';S.set.source='mix';save();start(buildSession(),false)}else go('deck',()=>levels(s))};
   $('#words').onclick=()=>go('words',()=>words(s.lessons[0]));
+  $('#write').onclick=()=>go('write',()=>{W.lesson=0;writeHome()});
   $('#exp').onclick=exportData;
   $('#imp').onclick=importUI;
 }
@@ -338,6 +361,7 @@ function merge(text){
     for(const k of['pts','tests'])for(const[d,v]of Object.entries(o[k]||{}))if(Number.isFinite(v))S[k][d]=Math.max(S[k][d]||0,v);
     for(const[k,v]of Object.entries(o.drill||{}))if(Number.isFinite(v?.last)&&Number.isFinite(v?.best)){S.drill??={};const c=S.drill[k];S.drill[k]={...(c&&c.t>v.t?c:v),best:Math.max(v.best,c?.best||0)}}
     for(const[k,v]of Object.entries(o.kw||{}))if(Number.isFinite(v)){S.kw??={};S.kw[k]=Math.max(S.kw[k]||0,v)}
+    for(const[k,v]of Object.entries(o.wr||{}))if([1,2,3].includes(v)){S.wr??={};S.wr[k]=Math.max(S.wr[k]||0,v)}
     save();msg='✓ ডেটা মার্জ হয়েছে।';
   }catch(e){msg='✗ লেখাটি সঠিক ব্যাকআপ নয়।'}
   home();
@@ -369,8 +393,17 @@ function others(it,f,n=3){
   }
   return out;
 }
-const HINTS={j2b:['furi','romaji'],b2j:[],listen:[],listen_reply:[],build:[],read:['bn'],particle_cloze:['furi','romaji','bn'],form_transform:['furi','romaji','bn'],word_order:['furi','romaji'],error_spot:['furi','romaji','bn'],reply_match:['furi','romaji','bn'],mini_read:['furi','romaji'],pair:[]};
-const TITLE={j2b:'অর্থ কী?',b2j:'জাপানিজে কোনটি?',listen:'শুনে অর্থ বাছুন',listen_reply:'শুনে সঠিক জবাব বাছুন',build:'কানা সাজিয়ে শব্দটি লিখুন',read:'কানজিটি কীভাবে পড়ে?',particle_cloze:'ফাঁকে কোন পার্টিকেল?',form_transform:'রূপান্তর করুন',word_order:'টুকরো সাজিয়ে বাক্য বানান',error_spot:'ভুল খণ্ডটি ধরুন',reply_match:'সঠিক জবাব কোনটি?',mini_read:'পড়ে উত্তর দিন',pair:'জোড়া মেলান'};
+const HINTS={j2b:['furi','romaji'],b2j:['furi'],listen:[],listen_reply:['furi'],build:[],read:['bn'],particle_cloze:['furi','romaji','bn'],form_transform:['furi','romaji','bn'],word_order:['furi','romaji'],error_spot:['furi','romaji'],reply_match:['furi','romaji','bn'],mini_read:['furi','romaji'],pair:[]};
+const HOW={j2b:'উপরের জাপানিজ শব্দের বাংলা অর্থ বাছো।',b2j:'উপরের বাংলা শব্দটা জাপানিজে কোনটা? বাছো।',listen:'▶ চেপে একটা শব্দ শোনো। নিচ থেকে তার অর্থ বাছো।',
+listen_reply:'▶ চেপে একটা প্রশ্ন শোনো। নিচ থেকে তার উত্তর বাছো।',build:'বাংলা শব্দটার জাপানিজ বানাও। অক্ষরগুলো পরপর চাপো, তারপর "যাচাই করুন"।',
+read:'উপরের কানজি শব্দটার উচ্চারণ কোনটা? বাছো।',particle_cloze:'＿ ফাঁকা জায়গায় কোন ছোট শব্দটা বসবে? বাছো।',form_transform:'উপরের বাক্য বদলাতে হবে। কীভাবে, তা মোটা লেখায় আছে। ঠিকটা বাছো।',
+word_order:'বাংলা বাক্যটার জাপানিজ বানাও। টুকরোগুলো পরপর চাপো, তারপর "যাচাই করুন"।',error_spot:'বাক্যটা নিচে টুকরো করা আছে। যে টুকরোটা ভুল, শুধু সেটা চাপো।',
+reply_match:'উপরে একটা প্রশ্ন বা কথা। তার ঠিক জবাব বাছো।',mini_read:'উপরের লেখা পড়ো। মোটা লাইনটা প্রশ্ন। তার উত্তর বাছো।',pair:'বাঁয়ে একটা শব্দ চাপো, তারপর ডানে তার অর্থ চাপো।'};
+const SIZES=[['ছোট',1],['মাঝারি',1.1],['বড়',1.2],['খুব বড়',1.32]];
+const KMODES={both:'কানজি + পড়া',kana:'শুধু কানা',kanji:'শুধু কানজি'};
+const sizeIx=()=>SIZES[S.set.size]?S.set.size:1;
+const applySize=()=>document.documentElement.style.setProperty('--z',SIZES[sizeIx()][1]);
+const TITLE={j2b:'অর্থ কী?',b2j:'জাপানিজে কোনটি?',listen:'শুনে অর্থ বাছুন',listen_reply:'শুনে সঠিক জবাব বাছুন',build:'কানা সাজিয়ে শব্দটি লিখুন',read:'কানজিটি কীভাবে পড়ে?',particle_cloze:'ফাঁকে কোন পার্টিকেল?',form_transform:'রূপান্তর করুন',word_order:'টুকরো সাজিয়ে বাক্য বানান',error_spot:'কোন টুকরোটা ভুল?',reply_match:'সঠিক জবাব কোনটি?',mini_read:'পড়ে উত্তর দিন',pair:'জোড়া মেলান'};
 
 function show(){
   app.className='quiz';
@@ -379,36 +412,38 @@ function show(){
   const C=Q.c={c,it,m,done:false,hints:new Set(),used:false,speech:null,note:'',opts:null};
   let q='',opts=null,ans=null,fmt=x=>esc(x);
   const J=(s,cls='big')=>`<div class="ja ${cls}" data-jp="${esc(s)}">${ruby(s,false)}</div>`;
+  const Jb=s=>`<div class="ja big">${bare(s)}</div>`;
   const T=s=>`<div>${esc(s)}</div>`;
   if(m==='j2b'){q=J(it.jp);ans=it.bn;opts=[ans,...others(it,x=>x.bn)];C.speech=kana(it.jp)}
-  if(m==='b2j'){q=`<div class="big">${esc(it.bn)}</div>`;ans=it.jp;opts=[ans,...others(it,x=>x.jp)];fmt=x=>ruby(x,false)===esc(kana(x))?esc(x):`<ruby>${esc(plain(x))}<rt>${esc(kana(x))}</rt></ruby>`;C.after=kana(it.jp)}
+  if(m==='b2j'){q=`<div class="big">${esc(it.bn)}</div>`;ans=it.jp;opts=[ans,...others(it,x=>x.jp)];fmt=x=>ruby(x,false);C.after=kana(it.jp)}
   if(m==='listen'){q=audioUI();ans=it.bn;opts=[ans,...others(it,x=>x.bn)];C.speech=kana(it.jp);C.reveal=J(it.jp)}
-  if(m==='read'){q=J(it.jp);ans=kana(it.jp);const pl=shuffle(ITEMS.filter(x=>x.mode==='vocab'&&/\[/.test(x.jp)&&!x.jp.startsWith('～')&&kana(x.jp)!==ans)).slice(0,3).map(x=>kana(x.jp));opts=[ans,...pl];C.after=ans;C.bn=it.bn}
-  if(m==='listen_reply'){q=audioUI();ans=it.answer;opts=it.options;C.speech=plain(it.jp);C.reveal=J(it.jp,'mid');fmt=x=>ruby(x,false)}
+  if(m==='read'){q=Jb(it.jp);ans=kana(it.jp);const pl=shuffle(ITEMS.filter(x=>x.mode==='vocab'&&/\[/.test(x.jp)&&!x.jp.startsWith('～')&&kana(x.jp)!==ans)).slice(0,3).map(x=>kana(x.jp));opts=[ans,...pl];C.after=ans;C.bn=it.bn}
+  if(m==='listen_reply'){q=audioUI();ans=it.answer;opts=it.options;C.speech=plain(it.jp);C.reveal=J(it.jp,'mid');C.bn=it.bn;fmt=x=>ruby(x,false)}
   if(it&&it.mode!=='vocab'&&m!=='listen_reply'){
     C.bn=it.bn;C.note=it.note;ans=it.answer;opts=it.options;fmt=x=>ruby(x,false);
     if(m==='particle_cloze'||m==='reply_match'){q=J(it.jp,'mid');C.speech=m==='reply_match'?plain(it.jp):null}
-    if(m==='form_transform'){q=J(it.jp,'mid')+`<div><b>${esc(it.q)}</b></div>`}
-    if(m==='mini_read'){q=J(it.jp,'mid')+`<div><b>${esc(it.q)}</b></div>`;fmt=x=>esc(x)}
-    if(m==='error_spot'){q=T('কোন খণ্ডে ভুল আছে?')}
+    if(m==='form_transform'){q=J(it.jp,'mid')+`<div><b>${ruby(it.q,false)}</b></div>`}
+    if(m==='mini_read'){q=J(it.jp,'mid')+`<div><b>${ruby(it.q,false)}</b></div>`}
+    if(m==='error_spot'){q=`<div>বলতে চাই:</div><div class="mid">${esc(it.bn)}</div><div><b>কিন্তু এই বাক্যে একটা ভুল আছে:</b></div><div class="ja mid" data-jp="${esc(it.options.join(' '))}">${ruby(it.options.join(' '),false)}</div>`;C.bn=''}
     if(m==='word_order'){q=`<div class="big" style="font-size:22px">${esc(it.bn)}</div>`;opts=null}
   }
   if(m==='build'){q=`<div class="big">${esc(it.bn)}</div>`;C.after=kana(it.jp)}
   if(m==='pair'){q=T('বাঁয়ের শব্দের সাথে ডানের অর্থ মেলান')}
   const st=c.key&&S.prog[c.key]?.star;
-  const hints=Q.test?[]:HINTS[m].filter(h=>(h!=='romaji'||S.set.romaji)&&(h!=='bn'||C.bn)&&(h!=='furi'||(it&&/\[/.test(it.jp+(it.options||[]).join('')))));
+  const hints=Q.test?[]:HINTS[m].filter(h=>(h!=='romaji'||S.set.romaji)&&(h!=='bn'||C.bn)&&(h!=='furi'||(kmode()==='kanji'&&it&&/\[/.test(it.jp+(it.options||[]).join('')))));
   app.innerHTML=`<div class="row top"><button id="hm" aria-label="হোমে ফিরুন">←</button><div class="bar"><i style="width:${100*Q.i/Q.list.length}%"></i></div><small>${bnN(Q.i+1)}/${bnN(Q.list.length)}</small>
    <button id="mute" aria-label="অডিও">${S.set.audio?'🔊':'🔇'}</button>${c.key?`<button id="star" aria-label="বুকমার্ক">${st?'★':'☆'}</button>`:''}</div>
   <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:${SKILLS[c.skill][1]}">${SKILLS[c.skill][0]}${c.retry?' · আবার':''}${Q.test?' · টেস্ট':''}</small><b>${TITLE[m]}</b></div>
+  <div class="how">${HOW[m]}</div>
   <div class="card q" id="q">${q}<div id="hintbox"></div></div>
-  <div class="row tools">${hints.map(h=>`<button class="chip hint" data-v="${h}">${{furi:'ফুরিগানা',romaji:'রোমাজি',bn:'বাংলা'}[h]}</button>`).join('')}<span class="row" style="margin:0 0 0 auto">${[['ছোট',26],['মাঝারি',30],['বড়',34]].map(([t,v])=>`<button class="chip fs" data-v="${v}">${t}</button>`).join('')}</span></div>
+  <div class="row tools">${hints.map(h=>`<button class="chip hint" data-v="${h}">${{furi:'ফুরিগানা',romaji:'রোমাজি',bn:'বাংলা'}[h]}</button>`).join('')}<span class="row" style="margin:0 0 0 auto">${SIZES.map(([t],i)=>`<button class="chip fs" data-v="${i}" aria-pressed="${i===sizeIx()}">${t}</button>`).join('')}</span></div>
   <div class="side"><div id="ans"></div><div id="after"></div></div>`;
-  document.documentElement.style.setProperty('--q',S.set.font+'px');
+  applySize();
   $('#hm').onclick=back;
   $('#mute').onclick=e=>{S.set.audio=!S.set.audio;save();e.currentTarget.textContent=S.set.audio?'🔊':'🔇';if(!S.set.audio){speechSynthesis?.cancel();if(!C.done&&m.startsWith('listen')){Q.list=Q.list.filter((x,j)=>j<Q.i||x.skill!=='listening');Q.i<Q.list.length?show():finish()}}};
   if($('#star'))$('#star').onclick=e=>{const on=toggleStar(c.key);e.currentTarget.textContent=on?'★':'☆';if(on&&!Q.test&&!c.retry)requeue(c)};
   on('.hint',v=>{if(C.hints.has(v))C.hints.delete(v);else{C.hints.add(v);if(!C.done)C.used=true}paintHints()});
-  on('.fs',v=>{S.set.font=+v;save();document.documentElement.style.setProperty('--q',v+'px')});
+  on('.fs',v=>{S.set.size=+v;save();applySize();app.querySelectorAll('.fs').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});
   on('.play',v=>say(C.speech,+v));
   const box=$('#ans');
   if(opts){
@@ -427,8 +462,7 @@ function audioUI(){
 function paintHints(){
   const C=Q.c,h=C.hints;
   app.querySelectorAll('[data-jp]').forEach(e=>{
-    const s=e.dataset.jp; if(e.closest('.opt')&&C.m==='b2j'&&!C.done)return;
-    if(!(e.closest('.opt')&&C.m==='b2j'))e.innerHTML=ruby(s,h.has('furi'));
+    e.innerHTML=ruby(e.dataset.jp,h.has('furi'));
   });
   const src=C.it?C.it.jp:'';
   $('#hintbox').innerHTML=(h.has('romaji')?`<div><small>${esc(romaji(src))}</small></div>`:'')+(h.has('bn')?`<div>${esc(C.bn)}</div>`:'');
@@ -456,7 +490,7 @@ function tileUI(C,box,isBuild){
 }
 function pairUI(C,box){
   const w=C.c.words,L=shuffle(w),R=shuffle(w),missed=new Set();let sel=null,left=4;
-  box.innerHTML=`<div class="grid">${L.map((a,i)=>`<button class="ja l" data-v="${a.id}">${ruby(a.jp,false)===esc(kana(a.jp))?esc(a.jp):ruby(a.jp,true)}</button><button class="r" data-v="${R[i].id}">${esc(R[i].bn)}</button>`).join('')}</div>`;
+  box.innerHTML=`<div class="grid">${L.map((a,i)=>`<button class="ja l" data-v="${a.id}">${ruby(a.jp,true)}</button><button class="r" data-v="${R[i].id}">${esc(R[i].bn)}</button>`).join('')}</div>`;
   on('.l',(v,b)=>{box.querySelectorAll('.l').forEach(x=>x.classList.remove('sel','bad'));b.classList.add('sel');sel=b;say0(kana(BY[v].jp))});
   on('.r',(v,b)=>{
     if(!sel)return;
@@ -501,7 +535,7 @@ function settle(ok){
   const line=ok?`✓ ঠিক! +${bnN(pts)}${combo?' (কম্বো!)':''}`:'✗ ভুল';
   const right=!ok&&(c.mode==='word_order'||c.mode==='build')?`<div class="ja">সঠিক: ${ruby(C.ans,true)}</div>`:'';
   const note=!ok&&!Q.test?(C.note||(C.it?`${esc(plain(C.it.jp))} (${esc(kana(C.it.jp))}) = ${esc(C.it.bn)}`:'লাল হওয়া জোড়াগুলো আবার দেখে নিন।')):'';
-  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${line}</b>${right}${note?`<div class="note">${note.replace(RB,'<ruby>$1<rt>$2</rt></ruby>')}</div>`:''}</div><button class="main" id="next">পরের প্রশ্ন →</button>`;
+  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${line}</b>${right}${note?`<div class="note">${note.replace(RB,kmode()==='kana'?'$2':RT)}</div>`:''}</div><button class="main" id="next">পরের প্রশ্ন →</button>`;
   $('#next').onclick=next;
   if(ok&&S.set.auto)timer=setTimeout(next,800);
   else $('#next').scrollIntoView({block:'nearest'});
@@ -769,6 +803,7 @@ function drillShow(){
   const name=TOPICS[G.d][0]+' · স্তর '+bnN(G.id+1);
   app.innerHTML=`<div class="row top"><button id="hm" aria-label="ফিরে যান">←</button><div class="bar"><i style="width:${G.i*10}%"></i></div><small>${bnN(G.i+1)}/১০</small><button id="mute">${S.set.audio?'🔊':'🔇'}</button></div>
   <div class="row head"><small class="card" style="margin:0;padding:2px 10px;background:var(--on)">${name}</small><b>${q.title}</b></div>
+  <div class="how">${q.speech?'▶ চেপে শোনো, তারপর নিচ থেকে একটা বাছো।':q.title==='কীভাবে পড়ে?'?'উপরের লেখাটা জাপানিজে কীভাবে বলে? বাছো।':q.title==='কোনটি বোঝাচ্ছে?'?'উপরে কানায় যা লেখা, সেটা কোনটি? বাছো।':'উপরেরটা দেখে নিচ থেকে ঠিক উত্তর বাছো।'}</div>
   <div class="card q" id="q">${q.q}</div>
   <div class="row tools">${q.speech||q.after?'<button class="chip" id="again">🔊 শুনুন</button>':''}</div>
   <div class="side"><div id="ans">${q.opts.map((o,i)=>`<button class="opt ja" data-v="${i}"><span class="n">${i+1}</span><span${q.kana?' style="font-size:1.5em"':''}>${esc(o)}</span></button>`).join('')}</div><div id="after"></div></div>`;
@@ -806,6 +841,192 @@ function drillNext(){
   $('#re').onclick=()=>startDrill(G.d,G.id);$('#hm').onclick=()=>levels(G.d);if($('#nl'))$('#nl').onclick=()=>startDrill(G.d,G.id+1);
 }
 
+/* ===== লেখার চর্চা (আলাদা পাতা) ===== */
+const ROMA=(()=>{const m={};
+  const rows={'':'あいうえお',k:'かきくけこ',s:'さしすせそ',t:'たちつてと',n:'なにぬねの',h:'はひふへほ',m:'まみむめも',r:'らりるれろ',g:'がぎぐげご',z:'ざじずぜぞ',d:'だぢづでど',b:'ばびぶべぼ',p:'ぱぴぷぺぽ'};
+  for(const [c,v] of Object.entries(rows))[...'aiueo'].forEach((x,i)=>m[c+x]=v[i]);
+  for(const [c,k] of Object.entries({k:'き',s:'し',t:'ち',n:'に',h:'ひ',m:'み',r:'り',g:'ぎ',z:'じ',j:'じ',d:'ぢ',b:'び',p:'ぴ'}))
+    [['a','ゃ'],['u','ゅ'],['o','ょ'],['e','ぇ']].forEach(([x,y])=>m[c+'y'+x]=k+y);
+  for(const [c,k] of [['sh','し'],['ch','ち'],['j','じ']]){[['a','ゃ'],['u','ゅ'],['o','ょ'],['e','ぇ']].forEach(([x,y])=>m[c+x]=k+y);m[c+'i']=k}
+  Object.assign(m,{tsu:'つ',fu:'ふ',ya:'や',yu:'ゆ',yo:'よ',wa:'わ',wo:'を',fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ',thi:'てぃ',dhi:'でぃ',dhu:'でゅ',wi:'うぃ',we:'うぇ',va:'ゔぁ',vi:'ゔぃ',vu:'ゔ',ve:'ゔぇ',vo:'ゔぉ',
+    tsa:'つぁ',tsi:'つぃ',tse:'つぇ',tso:'つぉ',xa:'ぁ',xi:'ぃ',xu:'ぅ',xe:'ぇ',xo:'ぉ',la:'ぁ',li:'ぃ',lu:'ぅ',le:'ぇ',lo:'ぉ',xya:'ゃ',xyu:'ゅ',xyo:'ょ',xtsu:'っ',xtu:'っ',ltu:'っ'});
+  return m})();
+/* ইংরেজি অক্ষর → হিরাগানা; অসমাপ্ত অক্ষর যেমন আছে তেমন থাকে */
+function toKana(str){
+  const s=str.toLowerCase();let out='',i=0;
+  while(i<s.length){
+    const c=s[i],d=s[i+1]||'';
+    if(c==='-'){out+='ー';i++;continue}
+    if(!/[a-z']/.test(c)){out+=c;i++;continue}
+    if(c==='n'){
+      if(d==="'"){out+='ん';i+=2;continue}
+      if(d==='n'){out+='ん';i+=/[aiueo]/.test(s[i+2]||'')?1:2;continue}
+      if(d&&!/[aiueoy]/.test(d)){out+='ん';i++;continue}
+    }else if((c===d&&/[kstcpgzjdbhfmrwv]/.test(c))||(c==='t'&&d==='c')){out+='っ';i++;continue}
+    let hit=0;
+    for(let n=4;n>0;n--){const k=s.slice(i,i+n);if(k.length===n&&ROMA[k]){out+=ROMA[k];i+=n;hit=1;break}}
+    if(!hit){out+=c;i++}
+  }
+  return out;
+}
+const VOWEL={};['あかさたなはまやらわがざだばぱぁゃ','いきしちにひみりぎじぢびぴぃ','うくすつぬふむゆるぐずづぶぷぅゅゔ','えけせてねへめれげぜでべぺぇ','おこそとのほもよろをごぞどぼぽぉょ'].forEach((r,i)=>[...r].forEach(c=>VOWEL[c]='あいうえお'[i]));
+/* মেলানোর রূপ: ফাঁক-যতিচিহ্ন বাদ, কাতাকানা=হিরাগানা, ー = আগের স্বর */
+function norm(s){
+  let o='',keep='';
+  for(const ch of s){
+    if(/[\s　、。？！?!.,・「」〜～]/.test(ch))continue;
+    let h=/[ァ-ヶ]/.test(ch)?String.fromCharCode(ch.charCodeAt(0)-0x60):ch;
+    if(h==='ー')h=VOWEL[o.slice(-1)]||h;
+    o+=h;keep+=ch;
+  }
+  return [o,keep];
+}
+const onlyKana=s=>/^[ぁ-ゖ]+$/.test(norm(s)[0]);
+/* কানা → টাইপ করার ইংরেজি বানান */
+const INV=(()=>{const m={};for(const [r,k] of Object.entries(ROMA))if(!m[k]&&!/^[xl]/.test(r))m[k]=r;
+  Object.assign(m,{'し':'shi','ち':'chi','つ':'tsu','ふ':'fu','じ':'ji','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','じゃ':'ja','じゅ':'ju','じょ':'jo',
+    'ぁ':'xa','ぃ':'xi','ぅ':'xu','ぇ':'xe','ぉ':'xo','ゃ':'xya','ゅ':'xyu','ょ':'xyo'});return m})();
+function toRoma(str){
+  let t='';for(const ch of str){if(/[\s　、。？！?!.,・「」〜～]/.test(ch))continue;t+=/[ァ-ヶ]/.test(ch)?String.fromCharCode(ch.charCodeAt(0)-0x60):ch}
+  let o='',small=false;
+  for(let i=0;i<t.length;){
+    if(t[i]==='っ'){small=true;i++;continue}
+    if(t[i]==='ー'){o+='-';i++;continue}
+    if(t[i]==='ん'){o+=/[あいうえお]/.test(t[i+1]||'')?"n'":'nn';i++;continue}
+    const two=t.slice(i,i+2),n=two.length===2&&INV[two]?2:1;let r=INV[t.slice(i,i+n)]||t[i];
+    if(small){r=r[0]+r;small=false}
+    o+=r;i+=n;
+  }
+  return o;
+}
+const GUIDE=[['ছোট ゃ ゅ ょ (মাঝে i দিও না)',[['きょうし','kyoushi'],['しゃしん','shashinn'],['ちゃ','cha'],['じゅう','juu'],['りょこう','ryokou']]],
+ ['ছোট っ: পরের অক্ষর দুইবার',[['きって','kitte'],['がっこう','gakkou'],['ざっし','zasshi'],['まっちゃ','maccha']]],
+ ['লম্বা স্বর: যেমন লেখা তেমন টাইপ',[['せんせい','sensei'],['おおきい','ookii'],['とうきょう','toukyou']]],
+ ['কাতাকানার লম্বা দাগ ー = - (বিয়োগ চিহ্ন)',[['コーヒー','ko-hi-'],['ノート','no-to']]],
+ ['ん = nn',[['ほん','honn'],['こんにちは','konnichiha'],['ほんや','honnya'],['てんいん (ん-এর পরে স্বর)',"ten'inn"]]],
+ ['কণা: শোনা যায় এক, লিখতে হয় আরেক',[['は (wa)','ha'],['を (o)','wo'],['へ (e)','he']]],
+ ['বিশেষ অক্ষর',[['し','shi / si'],['ち','chi / ti'],['つ','tsu / tu'],['ふ','fu / hu'],['じ','ji / zi'],['ぢ','di'],['づ','du']]],
+ ['বিদেশি শব্দের ছোট অক্ষর',[['ファ','fa'],['フィ','fi'],['ティ','thi'],['ディ','dhi'],['ウェ','we'],['シェ','she'],['チェ','che'],['ァ একা','xa']]]];
+function guide(){
+  const d=document.createElement('dialog');d.id='kg';
+  d.innerHTML=`<button class="main" id="kgx">বন্ধ করো ✕</button><h2>⌨ কীভাবে লিখব</h2><p class="note">বামে জাপানি, ডানে যা টাইপ করবে।</p>`+GUIDE.map(([h,r])=>`<div class="card"><b>${h}</b><table>${r.map(([j,t])=>`<tr><td class="ja">${j}</td><td><b>${t}</b></td></tr>`).join('')}</table></div>`).join('');
+  document.body.append(d);d.showModal();d.scrollTop=0;
+  d.onclose=()=>{d.remove();$('#wi')?.focus()};
+  d.querySelector('#kgx').onclick=()=>d.close();
+}
+const STAGE={1:['দেখে লেখো',5],2:['একবার দেখে, লুকিয়ে লেখো',10],3:['বাংলা দেখে লেখো',15]};
+let W={lesson:0,type:'word',stage:1},P=null;
+function writeList(l,type){
+  if(type==='word')return ITEMS.filter(i=>i.lesson===l&&i.mode==='vocab'&&!/[～\/（(…]/.test(i.jp)&&onlyKana(kana(i.jp))).map(i=>({id:i.id,jp:i.jp,bn:i.bn}));
+  const seen=new Set(),out=[];
+  ITEMS.filter(i=>i.lesson===l&&(i.mode==='word_order'||i.mode==='particle_cloze')&&i.bn).forEach(i=>{
+    const jp=i.mode==='word_order'?i.parts.join(' '):i.jp.replace(/\s*＿\s*/,i.answer+' ');
+    const [k]=norm(kana(jp));
+    if(!seen.has(k)&&onlyKana(kana(jp))&&k.length<=28){seen.add(k);out.push({id:i.id,jp:jp.trim(),bn:i.bn})}
+  });
+  return out.sort((a,b)=>a.jp.length-b.jp.length);
+}
+const wdone=(id,st)=>(S.wr?.[id]||0)>=st;
+function writeHome(){
+  app.className='write';view='write';P=null;clearTimeout(timer);
+  if(!W.lesson)W.lesson=S.set.lessons[0]||1;
+  const list=writeList(W.lesson,W.type),parts=[];
+  for(let i=0;i<list.length;i+=10)parts.push(list.slice(i,i+10));
+  const chips=(k,o)=>Object.entries(o).map(([v,t])=>`<button class="chip wset" data-k="${k}" data-v="${v}" aria-pressed="${String(W[k])===v}">${t}</button>`).join('');
+  app.innerHTML=`<div class="row top"><button id="hm">← হোম</button><h1>✍ লেখার চর্চা</h1><button id="kb" class="chip">⌨ কীভাবে লিখব</button></div>
+  <div class="card">
+   <div class="row"><b>লেসন</b><select id="wl" aria-label="লেসন">${LS.map(l=>`<option value="${l}"${l===W.lesson?' selected':''}>L${l}</option>`).join('')}</select>${chips('type',{word:'শব্দ',sent:'ছোট বাক্য'})}</div>
+   <div class="row">${chips('stage',{1:'১. দেখে',2:'২. লুকিয়ে',3:'৩. বাংলা থেকে'})}</div>
+   <div class="note">${STAGE[W.stage][0]} · প্রতিটায় ${bnN(STAGE[W.stage][1])} পয়েন্ট · এই ধাপে হয়েছে <b>${bnN(list.filter(x=>wdone(x.id,W.stage)).length)}/${bnN(list.length)}</b></div>
+  </div>
+  <div class="cards">${parts.map((p,i)=>{const n=p.filter(x=>wdone(x.id,W.stage)).length;return`<button class="step${n===p.length?' done':''}" data-v="${i}"><span class="no">${n===p.length?'✓':bnN(i+1)}</span><span><b>ভাগ ${bnN(i+1)}</b><small>${bnN(n)}/${bnN(p.length)}</small></span></button>`}).join('')}</div>
+  <p class="note">ইংরেজি কিবোর্ডেই লেখো: gakusei → がくせい · kyoushi → きょうし · বাকি নিয়ম "কীভাবে লিখব"-তে।</p>`;
+  $('#kb').onclick=guide;
+  $('#hm').onclick=back;
+  $('#wl').onchange=e=>{W.lesson=+e.target.value;writeHome()};
+  on('.wset',(v,b)=>{const k=b.dataset.k;W[k]=k==='stage'?+v:v;writeHome()});
+  on('.step',v=>{P={list:[...parts[+v]],i:0,right:0,n:parts[+v].length,missed:new Set()};writeShow()});
+  scrollTo(0,0);
+}
+function writeShow(){
+  clearTimeout(timer);app.className='write';
+  const x=P.list[P.i],st=W.stage;
+  Object.assign(P,{x,done:false,hint:0,peeked:0,hidden:false});
+  app.innerHTML=`<div class="row top"><button id="wb" aria-label="ফিরে যান">←</button><div class="bar"><i style="width:${100*P.i/P.list.length}%"></i></div><small>${bnN(P.i+1)}/${bnN(P.list.length)}</small><button id="ws" aria-label="শুনুন">🔊</button></div>
+  <div class="how">${st===1?'উপরের জাপানিজটা দেখে নিচে ইংরেজি অক্ষরে লেখো।':st===2?'ভালো করে দেখো। লিখতে শুরু করলেই লুকিয়ে যাবে।':'বাংলাটার জাপানিজ মন থেকে লেখো।'}</div>
+  <div class="card wq"><div class="ja big" id="target" ${st===3?'hidden':''}>${ruby(x.jp,true)}</div><div>${esc(x.bn)}</div><div class="ja" id="hinttext"></div></div>
+  <div class="card wp ja" id="preview" aria-live="polite"></div>
+  <input id="wi" type="text" lang="en" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ইংরেজিতে লেখো…" aria-label="উত্তর লেখো">
+  <div class="row"><button id="whint" class="chip">${st===3?'ইঙ্গিত':'আবার দেখাও'}</button><button id="wskip" class="chip">পারছি না</button><button id="kb" class="chip">⌨ কীভাবে লিখব</button></div>
+  <button class="main" id="wc">যাচাই করুন</button><div id="after"></div>`;
+  if(st===1)$('#whint').hidden=true;
+  const inp=$('#wi');
+  inp.oninput=()=>{
+    if(P.done)return;
+    if(st===2&&inp.value&&!P.hidden){P.hidden=true;$('#target').hidden=true}
+    paintPreview(st===1);
+    if(st===1&&norm(typed(true))[0]===norm(kana(x.jp))[0])checkWrite();
+  };
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();P.done?writeNext():checkWrite()}};
+  $('#wc').onclick=()=>checkWrite();
+  $('#wskip').onclick=()=>checkWrite(true);
+  $('#whint').onclick=()=>{
+    if(st===2){P.peeked++;P.hidden=false;$('#target').hidden=false;inp.value='';paintPreview(false)}
+    else{P.hint++;$('#hinttext').textContent=[...kana(x.jp)].slice(0,P.hint).join('')+'…'}
+    inp.focus();
+  };
+  $('#kb').onclick=guide;
+  $('#wb').onclick=writeHome;
+  $('#ws').onclick=()=>say(kana(x.jp));
+  paintPreview(false);inp.focus();scrollTo(0,0);
+}
+/* শেষের একা n যাচাইয়ের সময় ん */
+const typed=final=>{const k=toKana($('#wi').value);return final?k.replace(/n$/,'ん'):k};
+function paintPreview(color){
+  const [t,show]=norm(kana(P.x.jp)),[u,raw]=norm(typed(false));
+  const el=$('#preview');
+  if(!color){el.textContent=typed(false)||'　';return}
+  const tail=u.match(/[a-z']*$/)[0].length;
+  el.innerHTML=[...u].map((c,i)=>i>=u.length-tail?`<span>${esc(c)}</span>`:c===t[i]?`<span class="g">${esc(show[i])}</span>`:`<span class="r">${esc(raw[i])}</span>`).join('')||'　';
+}
+function checkWrite(giveUp){
+  if(P.done)return;
+  const x=P.x,[t]=norm(kana(x.jp)),[u]=norm(typed(true));
+  if(!giveUp&&!u)return;
+  const ok=!giveUp&&(u===t||W.type==='sent'&&t.startsWith('わたしは')&&u===t.slice(4));
+  finishWrite(ok,false);
+}
+function finishWrite(ok,self){
+  const x=P.x,st=W.stage,[t,show]=norm(kana(x.jp)),[u,raw]=norm(typed(true));
+  P.done=true;
+  let pts=0;
+  if(ok){
+    pts=self?5:st===3&&P.hint?8:st===2&&P.peeked?5:STAGE[st][1];
+    if(!x.again)P.right++;
+    S.wr=S.wr||{};if(!self)S.wr[x.id]=Math.max(S.wr[x.id]||0,P.hint||P.peeked?Math.max(1,st-1):st);
+    S.pts[day()]=(S.pts[day()]||0)+pts;save();
+  }else if(!P.missed.has(x.id)){P.missed.add(x.id);P.list.push({...x,again:true})}
+  $('#target').hidden=false;
+  $('#preview').innerHTML=ok&&!self?`<span class="g">${esc(show)}</span>`:[...u].map((c,i)=>`<span class="${c===t[i]?'g':'r'}">${esc(raw[i])}</span>`).join('')||'　';
+  $('#wi').readOnly=true;$('#wc').hidden=true;$('#whint').hidden=true;$('#wskip').hidden=true;
+  $('#after').innerHTML=`<div class="card ${ok?'ok':'bad'}"><b>${ok?'✓ ঠিক! +'+bnN(pts):'✗ মেলেনি'}</b>${ok&&!self?'':`<div class="ja">ঠিক: ${esc(kana(x.jp))}</div><div>টাইপ করো: <b>${esc(toRoma(kana(x.jp)))}</b></div>`}</div>
+   ${!ok&&W.type==='sent'&&u?'<button class="chip" id="wself" style="margin-bottom:10px">আমারটাও ঠিক</button>':''}<button class="main" id="wn">পরেরটা →</button>`;
+  if($('#wself'))$('#wself').onclick=()=>{P.list.pop();P.missed.delete(x.id);finishWrite(true,true)};
+  $('#wn').onclick=writeNext;
+  if(S.set.audio)say(kana(x.jp));
+  if(ok&&S.set.auto)timer=setTimeout(writeNext,1200);
+}
+function writeNext(){
+  clearTimeout(timer);
+  if(view!=='write'||!P)return;
+  if(++P.i<P.list.length)return writeShow();
+  const good=P.right>=Math.ceil(P.n*.8),st=W.stage;
+  app.innerHTML=`<h1>ভাগ শেষ</h1><div class="card"><div class="big">${bnN(P.right)}/${bnN(P.n)}</div><div>প্রথমবারেই ঠিক</div></div>
+  ${good&&st<3?`<button class="main" id="up">পরের ধাপ: ${STAGE[st+1][0]}</button>`:''}<button class="main alt" id="wl2">লেখার পাতায় ফিরুন</button>`;
+  if($('#up'))$('#up').onclick=()=>{W.stage++;writeHome()};
+  $('#wl2').onclick=writeHome;
+  P=null;
+}
 (async()=>{
   try{
     const data=window.DATA||await Promise.all(LS.map(l=>fetch(`lesson-${String(l).padStart(2,'0')}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})));
